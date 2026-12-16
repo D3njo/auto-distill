@@ -109,31 +109,30 @@ export function VevorSystemDiagram() {
 
       {/* Mini-Papagei / Überlaufbecher */}
       <rect x="372" y="198" width="210" height="134" rx="10" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.8" />
-      <text x="477" y="219" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#0c4a6e">
-        100 ml Borosilikat-Überlaufbecher
+      <line x1="444" y1="162" x2="444" y2="250" stroke="#334155" strokeWidth="1.8" />
+      {/* DS18B20 Edelstahlhülse (hinter Titel-Banner für saubere Lesbarkeit) */}
+      <rect x="514" y="162" width="11" height="128" rx="4" fill="#94a3b8" stroke="#334155" strokeWidth="1.5" />
+      <rect x="380" y="203" width="194" height="20" rx="5" fill="#e0f2fe" />
+      <text x="477" y="217" textAnchor="middle" fontSize="10.8" fontWeight="700" fill="#0c4a6e">
+        100 ml Borosilikat-Becher
       </text>
-      {/* Senkkörper + Draht */}
-      <line x1="455" y1="162" x2="455" y2="252" stroke="#334155" strokeWidth="1.8" />
-      <ellipse cx="455" cy="276" rx="22" ry="30" fill="#ffffff" stroke="#0369a1" strokeWidth="2" />
-      <text x="455" y="274" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0c4a6e">
+      <ellipse cx="444" cy="278" rx="30" ry="28" fill="#ffffff" stroke="#0369a1" strokeWidth="2" />
+      <text x="444" y="275" textAnchor="middle" fontSize="9" fontWeight="700" fill="#0c4a6e">
         50 ml Glas
       </text>
-      <text x="455" y="287" textAnchor="middle" fontSize="9" fontFamily="monospace" fill="#0369a1">
+      <text x="444" y="288" textAnchor="middle" fontSize="8.5" fontFamily="monospace" fill="#0369a1">
         &lt; 80 g
       </text>
-
-      {/* DS18B20 Edelstahlhülse */}
-      <rect x="518" y="162" width="12" height="128" rx="4" fill="#94a3b8" stroke="#334155" strokeWidth="1.5" />
-      <text x="548" y="255" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill="#0f172a">
+      <text x="532" y="255" fontSize="9" fontFamily="monospace" fontWeight="700" fill="#0f172a">
         DS18B20
       </text>
-      <text x="548" y="268" fontSize="9" fill="#334155">
-        Ø 6 mm V2A
+      <text x="532" y="268" fontSize="8.5" fill="#334155">
+        Ø 6 V2A
       </text>
 
       {/* Tropfzulauf vom VEVOR-Röhrchen an den Becherboden */}
-      <path d="M 245 218 L 245 298 L 392 298" fill="none" stroke="#0284c7" strokeWidth="2.4" markerEnd="url(#arr-blue)" />
-      <text x="316" y="290" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1">
+      <path d="M 245 218 L 245 298 L 372 298" fill="none" stroke="#0284c7" strokeWidth="2.4" markerEnd="url(#arr-blue)" />
+      <text x="308" y="290" textAnchor="middle" fontSize="9.2" fontWeight="700" fill="#0369a1">
         Zulauf unten (Silikon Ø 8)
       </text>
 
@@ -154,12 +153,12 @@ export function VevorSystemDiagram() {
         Netzkammer 230 V~ (getrennt!)
       </text>
       <rect x="678" y="94" width="236" height="32" rx="6" fill="#ffffff" stroke="#dc2626" strokeWidth="1.4" />
-      <text x="796" y="114" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="700" fill="#991b1b">
-        Buchse 1: Finder Relais → Zero-Cross SSR
+      <text x="796" y="114" textAnchor="middle" fontSize="9.6" fontFamily="monospace" fontWeight="700" fill="#991b1b">
+        Ausgang 1: Relais → Zero-Cross SSR
       </text>
       <rect x="678" y="134" width="236" height="30" rx="6" fill="#ffffff" stroke="#0284c7" strokeWidth="1.4" />
-      <text x="796" y="153" textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="700" fill="#075985">
-        Buchse 2: Dauer-230V (VEVOR Kopflüfter)
+      <text x="796" y="153" textAnchor="middle" fontSize="9.6" fontFamily="monospace" fontWeight="700" fill="#075985">
+        Ausgang 2: Dauer-230V (Kopflüfter)
       </text>
       <text x="678" y="184" fontSize="10" fill="#7c2d12">
         + Mean Well IRM-10-5 (5 V / 2 A) + Sicherung 5 A T
@@ -182,8 +181,8 @@ export function VevorSystemDiagram() {
       <text x="678" y="296" fontSize="10" fill="#334155">
         • 800 W → 480 W → 360 W → 240 W → AUS ≤ 15,0 %
       </text>
-      <text x="678" y="314" fontSize="10" fontFamily="monospace" fontWeight="700" fill="#1e6b45">
-        GX12 5-Pol Buchse (Kabelschirm einseitig!)
+      <text x="678" y="314" fontSize="9.6" fontFamily="monospace" fontWeight="700" fill="#1e6b45">
+        GX12-5P Buchse (Schirm einseitig!)
       </text>
 
       {/* BeerBot Android App unten */}
@@ -191,20 +190,20 @@ export function VevorSystemDiagram() {
       <text x="796" y="373" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#f8fafc">
         Android App (BeerBot-Brick Cockpit)
       </text>
-      <text x="796" y="392" textAnchor="middle" fontSize="10" fontFamily="monospace" fill="#e59a3c">
-        BLE + WLAN SoftAP (192.168.4.1) gleichzeitig
+      <text x="796" y="392" textAnchor="middle" fontSize="9.4" fontFamily="monospace" fill="#e59a3c">
+        BLE + WLAN (192.168.4.1) parallel
       </text>
 
       {/* Verbindungsleitungen zwischen Zonen */}
       {/* GX12 Sensorkabel */}
       <path d="M 602 128 L 634 128 L 634 282 L 662 282" fill="none" stroke="#1e6b45" strokeWidth="2.4" markerEnd="url(#arr-green)" />
       {/* 230V Lüfterleitung */}
-      <path d="M 678 149 L 638 149 L 638 54 L 140 54 L 140 64" fill="none" stroke="#0284c7" strokeWidth="2" markerEnd="url(#arr-blue)" />
+      <path d="M 664 149 L 642 149 L 642 54 L 140 54 L 140 64" fill="none" stroke="#0284c7" strokeWidth="2" markerEnd="url(#arr-blue)" />
       <text x="410" y="50" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill="#0369a1">
         230 V~ Dauerstrom an VEVOR-Haubenstecker (Lüfter läuft immer durch)
       </text>
       {/* 230V Heizkessel */}
-      <path d="M 678 110 L 626 110 L 626 420 L 135 420 L 135 336" fill="none" stroke="#9a3412" strokeWidth="2.2" markerEnd="url(#arr-copper)" />
+      <path d="M 664 110 L 650 110 L 650 420 L 135 420 L 135 336" fill="none" stroke="#9a3412" strokeWidth="2.2" markerEnd="url(#arr-copper)" />
       <text x="405" y="434" textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill="#9a3412">
         230 V~ Vollwellen-Pakete (2,0 s Zyklus) an VEVOR-Kaltgerätebuchse (800 W Heizstab)
       </text>
@@ -276,18 +275,12 @@ export function MainsSafetySchematic() {
       <circle cx="290" cy="156" r="4.5" fill="#0284c7" />
       <circle cx="430" cy="156" r="4.5" fill="#0284c7" />
       <circle cx="620" cy="156" r="4.5" fill="#0284c7" />
-      <text x="348" y="171" fontSize="9.5" fontWeight="700" fill="#0369a1">
-        WAGO-Schiene Neutralleiter N (ungeschaltet)
-      </text>
 
       {/* PE-Schiene durchgehend */}
       <line x1="116" y1="191" x2="660" y2="191" stroke="#16a34a" strokeWidth="3" strokeDasharray="8 3" />
       <circle cx="310" cy="191" r="4.5" fill="#16a34a" />
       <circle cx="536" cy="191" r="4.5" fill="#16a34a" />
       <circle cx="640" cy="191" r="4.5" fill="#16a34a" />
-      <text x="215" y="207" fontSize="9.5" fontWeight="700" fill="#15803d">
-        ⏚ Schutzleiter-Sternpunkt PE (&lt; 0,3 Ω prüfen!)
-      </text>
 
       {/* Zweig 1 (unten links): Mean Well IRM-10-5 */}
       <line x1="262" y1="121" x2="262" y2="352" stroke="#92400e" strokeWidth="2.5" />
@@ -324,9 +317,19 @@ export function MainsSafetySchematic() {
       {/* Zweig 2 (unten links/mitte): Ausgang 2 Kopflüfter Dauer-230V */}
       <circle cx="262" cy="264" r="4" fill="#92400e" />
       <line x1="262" y1="264" x2="330" y2="264" stroke="#92400e" strokeWidth="2.5" />
-      <line x1="430" y1="156" x2="430" y2="282" stroke="#0284c7" strokeWidth="2.2" />
+      <line x1="430" y1="156" x2="430" y2="246" stroke="#0284c7" strokeWidth="2.2" />
       <line x1="310" y1="191" x2="310" y2="300" stroke="#16a34a" strokeWidth="2.2" strokeDasharray="6 2" />
       <line x1="310" y1="300" x2="330" y2="300" stroke="#16a34a" strokeWidth="2.2" strokeDasharray="6 2" />
+
+      {/* Sauber freigestellte Beschriftungs-Badges auf den N/PE-Schienen (kein Durchstreichen durch Adern!) */}
+      <rect x="316" y="161" width="276" height="15" rx="3" fill="#fffdf9" />
+      <text x="320" y="172" fontSize="9" fontWeight="700" fill="#0369a1">
+        WAGO-Schiene Neutralleiter N (ungeschaltet)
+      </text>
+      <rect x="316" y="196" width="218" height="15" rx="3" fill="#fffdf9" />
+      <text x="320" y="207" fontSize="9" fontWeight="700" fill="#15803d">
+        ⏚ Schutzleiter PE (&lt; 0,3 Ω prüfen!)
+      </text>
 
       <rect x="330" y="246" width="215" height="66" rx="7" fill="#eff8ff" stroke="#0284c7" strokeWidth="1.8" />
       <text x="437" y="266" textAnchor="middle" fontSize="11" fontWeight="700" fill="#075985">
@@ -398,10 +401,10 @@ export function MainsSafetySchematic() {
         Bei 15 % vol allphasig L-getrennt!
       </text>
 
-      {/* Steuerleitungen (5 V Kleinspannung) durch den oberen Trennwand-Schlitz */}
-      <path d="M 460 72 L 804 72" fill="none" stroke="#dc2626" strokeWidth="1.8" />
-      <text x="804" y="64" fontSize="9.5" fontWeight="700" fill="#991b1b">
-        Relais A1 (+5V) / A2 (Q2 Kollektor)
+      {/* Steuerleitungen (5 V Kleinspannung) oberhalb des SSR-Kühlblechs durch den Trennwand-Schlitz */}
+      <path d="M 460 56 L 460 40 L 804 40 L 804 82" fill="none" stroke="#dc2626" strokeWidth="1.8" />
+      <text x="879" y="63" textAnchor="middle" fontSize="9" fontWeight="700" fill="#991b1b">
+        Spule A1 (+5V) / A2 (Q2-C)
       </text>
       <rect x="804" y="70" width="150" height="46" rx="6" fill="#ffffff" stroke="#dc2626" strokeWidth="1.5" />
       <text x="879" y="89" textAnchor="middle" fontSize="10" fontWeight="700" fill="#991b1b">
@@ -411,7 +414,7 @@ export function MainsSafetySchematic() {
         + 1N4007 Ring an +5 V!
       </text>
 
-      <path d="M 656 84 L 748 84 L 748 156 L 804 156" fill="none" stroke="#d97706" strokeWidth="1.8" />
+      <path d="M 656 96 L 748 96 L 748 159 L 804 159" fill="none" stroke="#d97706" strokeWidth="1.8" />
       <rect x="804" y="136" width="150" height="46" rx="6" fill="#ffffff" stroke="#d97706" strokeWidth="1.5" />
       <text x="879" y="155" textAnchor="middle" fontSize="10" fontWeight="700" fill="#9a3412">
         Q1 (BC337) ← GPIO1
@@ -517,41 +520,41 @@ export function LowVoltageWatchdogSchematic() {
       </text>
 
       {/* Tabelle für Q1 (SSR) & Q3 (Summer) + TO-92 Gehäuseansicht unten links */}
-      <rect x="28" y="346" width="286" height="136" rx="8" fill="#f7f3e8" stroke="#cfc5b2" strokeWidth="1.4" />
-      <text x="40" y="366" fontSize="10.5" fontWeight="700" fill="#1c1915">
-        Baugleiche Stufen Q1 &amp; Q3 (gleiches Schema!):
+      <rect x="24" y="346" width="302" height="136" rx="8" fill="#f7f3e8" stroke="#cfc5b2" strokeWidth="1.4" />
+      <text x="34" y="366" fontSize="10" fontWeight="700" fill="#1c1915">
+        Baugleiche Stufen Q1 &amp; Q3 (gleiches Schema):
       </text>
-      <text x="40" y="386" fontSize="9.5" fill="#9a3412">
+      <text x="34" y="386" fontSize="9.2" fill="#9a3412">
         • Q1 (SSR): GPIO1 → 1 kΩ / 100 kΩ → BC337
       </text>
-      <text x="52" y="401" fontSize="9" fill="#575046">
-        SSR 3(+) an +5V, SSR 4(-) an Q1-Kollektor (keine Diode nötig)
+      <text x="44" y="401" fontSize="8.8" fill="#575046">
+        SSR 3(+) an +5V, 4(-) an Q1-C (ohne Diode)
       </text>
-      <text x="40" y="421" fontSize="9.5" fill="#b45309">
+      <text x="34" y="421" fontSize="9.2" fill="#b45309">
         • Q3 (Summer): GPIO12 → 1 kΩ / 100 kΩ → BC337
       </text>
-      <text x="52" y="436" fontSize="9" fill="#575046">
-        5V-Aktivsummer (+) an +5V, (-) an Q3-Kollektor
+      <text x="44" y="436" fontSize="8.8" fill="#575046">
+        5V-Summer (+) an +5V, (-) an Q3-Kollektor
       </text>
-      <text x="40" y="460" fontSize="9" fontWeight="700" fill="#1e6b45">
-        Multimeter-Diodentest BC337: B(+)→C(-) &amp; B(+)→E(-) ≈ 0,65 V
+      <text x="34" y="460" fontSize="8.8" fontWeight="700" fill="#1e6b45">
+        Diodentest BC337: B(+)→C / B(+)→E ≈ 0,65 V
       </text>
 
       {/* TO-92 Pinbelegungs-Zeichnung */}
-      <rect x="328" y="346" width="168" height="136" rx="8" fill="#ffffff" stroke="#bfb4a0" strokeWidth="1.4" />
-      <text x="412" y="365" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1c1915">
+      <rect x="336" y="346" width="162" height="136" rx="8" fill="#ffffff" stroke="#bfb4a0" strokeWidth="1.4" />
+      <text x="417" y="365" textAnchor="middle" fontSize="9.8" fontWeight="700" fill="#1c1915">
         BC337 TO-92 (flach vorn)
       </text>
-      <path d="M 374 382 L 450 382 L 450 416 L 374 416 Z" fill="#334155" />
-      <text x="412" y="403" textAnchor="middle" fontSize="10" fontWeight="700" fill="#f8fafc">
+      <path d="M 379 382 L 455 382 L 455 416 L 379 416 Z" fill="#334155" />
+      <text x="417" y="403" textAnchor="middle" fontSize="10" fontWeight="700" fill="#f8fafc">
         BC337
       </text>
-      <line x1="388" y1="416" x2="388" y2="452" stroke="#64748b" strokeWidth="3" />
-      <line x1="412" y1="416" x2="412" y2="452" stroke="#64748b" strokeWidth="3" />
-      <line x1="436" y1="416" x2="436" y2="452" stroke="#64748b" strokeWidth="3" />
-      <text x="388" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#991b1b">1:C</text>
-      <text x="412" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1c1915">2:B</text>
-      <text x="436" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#334155">3:E</text>
+      <line x1="393" y1="416" x2="393" y2="452" stroke="#64748b" strokeWidth="3" />
+      <line x1="417" y1="416" x2="417" y2="452" stroke="#64748b" strokeWidth="3" />
+      <line x1="441" y1="416" x2="441" y2="452" stroke="#64748b" strokeWidth="3" />
+      <text x="393" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#991b1b">1:C</text>
+      <text x="417" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1c1915">2:B</text>
+      <text x="441" y="468" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#334155">3:E</text>
 
       {/* RECHTE SEITE: STWD100NYWY3F Watchdog + Flash-Jumper JP1 */}
       {/* +3,3V Schiene oben rechts */}
@@ -560,26 +563,26 @@ export function LowVoltageWatchdogSchematic() {
         +3,3 V Schiene (vom ESP32-S3 Pin 3V3)
       </text>
 
-      {/* IC Gehäuse SOT-23-5 in der Mitte */}
-      <rect x="690" y="168" width="146" height="122" rx="8" fill="#2e1065" stroke="#5b21b6" strokeWidth="2.2" />
-      <circle cx="706" cy="184" r="4" fill="#ddd6fe" />
-      <text x="763" y="212" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
+      {/* IC Gehäuse SOT-23-5 in der Mitte (Pin-Namen außen für null Überlappung!) */}
+      <rect x="702" y="166" width="144" height="126" rx="8" fill="#2e1065" stroke="#5b21b6" strokeWidth="2.2" />
+      <circle cx="716" cy="180" r="3.5" fill="#ddd6fe" />
+      <text x="774" y="208" textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
         STWD100NYWY3F
       </text>
-      <text x="763" y="229" textAnchor="middle" fontSize="9.5" fill="#ddd6fe">
+      <text x="774" y="226" textAnchor="middle" fontSize="9" fill="#ddd6fe">
         SOT-23-5 · Code &quot;WNY&quot;
       </text>
-      <text x="763" y="246" textAnchor="middle" fontSize="9" fill="#c4b5fd">
-        t_WD = 1,6 s · Open-Drain
+      <text x="774" y="244" textAnchor="middle" fontSize="8.4" fill="#c4b5fd">
+        1,6 s · Open-Drain
       </text>
-      <text x="700" y="198" fontSize="9" fill="#fde68a">1:/WDO</text>
-      <text x="700" y="236" fontSize="9" fill="#cbd5e1">2:GND</text>
-      <text x="700" y="276" fontSize="9" fill="#86efac">3:/EN</text>
-      <text x="826" y="266" textAnchor="end" fontSize="9" fill="#93c5fd">4:WDI</text>
-      <text x="826" y="198" textAnchor="end" fontSize="9" fill="#fdba74">5:VCC</text>
+      <text x="696" y="189" textAnchor="end" fontSize="8.6" fontWeight="700" fill="#5b21b6">1:/WDO</text>
+      <text x="696" y="227" textAnchor="end" fontSize="8.6" fontWeight="700" fill="#334155">2:GND</text>
+      <text x="696" y="267" textAnchor="end" fontSize="8.6" fontWeight="700" fill="#15803d">3:/EN</text>
+      <text x="852" y="257" fontSize="8.6" fontWeight="700" fill="#1d4ed8">4:WDI</text>
+      <text x="852" y="189" fontSize="8.6" fontWeight="700" fill="#b45309">5:VCC</text>
 
       {/* Pin 5 VCC an 3,3V + 100nF Abblockkondensator */}
-      <line x1="836" y1="194" x2="892" y2="194" stroke="#d97706" strokeWidth="2" />
+      <line x1="846" y1="194" x2="892" y2="194" stroke="#d97706" strokeWidth="2" />
       <line x1="892" y1="62" x2="892" y2="194" stroke="#d97706" strokeWidth="2" />
       {/* 100nF nach GND */}
       <line x1="918" y1="194" x2="918" y2="222" stroke="#334155" strokeWidth="1.8" />
@@ -590,13 +593,13 @@ export function LowVoltageWatchdogSchematic() {
       <text x="932" y="228" fontSize="9" fill="#334155">100nF</text>
 
       {/* Pin 4 WDI <- GPIO7 */}
-      <line x1="836" y1="262" x2="944" y2="262" stroke="#2563eb" strokeWidth="2.2" />
-      <text x="944" y="254" textAnchor="end" fontSize="10" fontWeight="700" fill="#1d4ed8">
-        ← GPIO7 (200 ms Puls)
+      <line x1="846" y1="262" x2="956" y2="262" stroke="#2563eb" strokeWidth="2.2" />
+      <text x="956" y="276" textAnchor="end" fontSize="9.2" fontWeight="700" fill="#1d4ed8">
+        ← GPIO7 (200 ms)
       </text>
 
       {/* Pin 1 /WDO -> 10k Pull-up nach 3,3V UND über 4,7k an ESP32 RST */}
-      <line x1="650" y1="194" x2="690" y2="194" stroke="#7c3aed" strokeWidth="2.2" />
+      <line x1="650" y1="194" x2="702" y2="194" stroke="#7c3aed" strokeWidth="2.2" />
       {/* 10k Pullup an 3,3V */}
       <line x1="650" y1="62" x2="650" y2="96" stroke="#d97706" strokeWidth="1.8" />
       <rect x="641" y="96" width="18" height="44" fill="#ffffff" stroke="#1c1915" strokeWidth="1.8" />
@@ -612,12 +615,12 @@ export function LowVoltageWatchdogSchematic() {
         → DevKit RST
       </text>
 
-      {/* Pin 2 GND */}
-      <line x1="668" y1="232" x2="690" y2="232" stroke="#334155" strokeWidth="2" />
-      <line x1="668" y1="232" x2="668" y2="390" stroke="#334155" strokeWidth="2" />
+      {/* Pin 2 GND (links von 3:/EN nach unten geführt, damit kein Draht durch den Text läuft!) */}
+      <line x1="654" y1="232" x2="702" y2="232" stroke="#334155" strokeWidth="2" />
+      <line x1="654" y1="232" x2="654" y2="390" stroke="#334155" strokeWidth="2" />
 
       {/* Pin 3 /EN -> 10k Pull-up + GPIO13 + Steckbrücke JP1 nach GND */}
-      <line x1="622" y1="272" x2="690" y2="272" stroke="#16a34a" strokeWidth="2.2" />
+      <line x1="618" y1="272" x2="702" y2="272" stroke="#16a34a" strokeWidth="2.2" />
       {/* 10k Pullup von 3,3V */}
       <line x1="560" y1="62" x2="560" y2="272" stroke="#d97706" strokeWidth="1.6" strokeDasharray="4 2" />
       <rect x="574" y="263" width="44" height="18" fill="#ffffff" stroke="#1c1915" strokeWidth="1.8" />
@@ -649,15 +652,15 @@ export function LowVoltageWatchdogSchematic() {
       </text>
 
       {/* Erklärkasten Flash-/Scharf-Logik */}
-      <rect x="544" y="418" width="408" height="66" rx="7" fill="#ffffff" stroke="#8b5cf6" strokeWidth="1.5" />
-      <text x="556" y="437" fontSize="10" fontWeight="700" fill="#5b21b6">
+      <rect x="538" y="418" width="420" height="66" rx="7" fill="#ffffff" stroke="#8b5cf6" strokeWidth="1.5" />
+      <text x="550" y="437" fontSize="9.8" fontWeight="700" fill="#5b21b6">
         So schützt die Steckbrücke JP1 doppelt:
       </text>
-      <text x="556" y="454" fontSize="9.3" fill="#1e6b45">
-        • Brücke ZU (GND): Watchdog aktiv (1,6 s Reset) + Firmware gibt Heizen frei.
+      <text x="550" y="454" fontSize="8.6" fill="#1e6b45">
+        • ZU (GND): Watchdog aktiv (1,6 s Reset) + Heizen freigegeben.
       </text>
-      <text x="556" y="471" fontSize="9.3" fill="#b91c1c">
-        • Brücke OFFEN (3,3 V): Ruhe fürs USB-Flashen; Firmware sperrt Heizen hart!
+      <text x="550" y="471" fontSize="8.6" fill="#b91c1c">
+        • OFFEN (3,3 V): Ruhe fürs USB-Flashen; Heizen gesperrt!
       </text>
     </svg>
   );
@@ -677,7 +680,7 @@ export function SensorHarnessSchematic() {
 
       <rect x="616" y="14" width="330" height="372" rx="10" fill="#fffdf9" stroke="#d9d1c3" strokeWidth="1.5" />
       <text x="630" y="38" fontSize="11.5" fontWeight="700" fill="#1c1915">
-        LOGIKKAMMER (HX711 NAHE GX12-BUCHSE)
+        LOGIKKAMMER (ESP32-S3 + GX12-5P BUCHSE)
       </text>
 
       {/* 100g Wägezelle + HX711 Hinweis: HX711 sitzt im trockenen Steuergehäuse direkt hinter GX12 (oder geschützt) -> Moment: 5-poliger GX12! */}
@@ -745,35 +748,35 @@ export function SensorHarnessSchematic() {
       </text>
 
       {/* 5 durchgehende Adern */}
-      <line x1="330" y1="126" x2="630" y2="126" stroke="#d97706" strokeWidth="2.4" />
+      <line x1="330" y1="126" x2="672" y2="126" stroke="#d97706" strokeWidth="2.4" />
       <text x="480" y="121" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#b45309">
         Pin 1: +3,3 V DC
       </text>
 
-      <line x1="330" y1="158" x2="630" y2="158" stroke="#334155" strokeWidth="2.4" />
+      <line x1="330" y1="158" x2="672" y2="158" stroke="#334155" strokeWidth="2.4" />
       <text x="480" y="153" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1e293b">
         Pin 2: Logik-GND
       </text>
 
-      <line x1="330" y1="190" x2="630" y2="190" stroke="#059669" strokeWidth="2.2" />
+      <line x1="330" y1="190" x2="672" y2="190" stroke="#059669" strokeWidth="2.2" />
       <text x="480" y="185" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#047857">
         Pin 3: HX711 DT → GPIO5
       </text>
 
-      <line x1="330" y1="222" x2="630" y2="222" stroke="#ca8a04" strokeWidth="2.2" />
+      <line x1="330" y1="222" x2="672" y2="222" stroke="#ca8a04" strokeWidth="2.2" />
       <text x="480" y="217" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#a16207">
         Pin 4: HX711 SCK ← GPIO4
       </text>
 
-      <line x1="330" y1="254" x2="630" y2="254" stroke="#0284c7" strokeWidth="2.2" />
+      <line x1="330" y1="254" x2="672" y2="254" stroke="#0284c7" strokeWidth="2.2" />
       <text x="480" y="249" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1">
         Pin 5: DS18B20 DQ ↔ GPIO6
       </text>
 
       {/* Einseitige Schirmanbindung ans Steuergehäuse-GND */}
-      <line x1="588" y1="268" x2="648" y2="268" stroke="#475569" strokeWidth="2.2" strokeDasharray="4 2" />
-      <line x1="648" y1="158" x2="648" y2="268" stroke="#475569" strokeWidth="2.2" />
-      <circle cx="648" cy="158" r="4" fill="#334155" />
+      <line x1="588" y1="268" x2="652" y2="268" stroke="#475569" strokeWidth="2.2" strokeDasharray="4 2" />
+      <line x1="652" y1="158" x2="652" y2="268" stroke="#475569" strokeWidth="2.2" />
+      <circle cx="652" cy="158" r="4" fill="#334155" />
       <text x="480" y="302" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#1e6b45">
         Schirmgeflecht NUR rechts auf ESP-GND!
       </text>
@@ -788,27 +791,33 @@ export function SensorHarnessSchematic() {
       <text x="520" y="346" fontSize="9" fontWeight="700" fill="#334155">GX12-5P</text>
       <text x="520" y="359" fontSize="8.5" fill="#64748b">Pin 1..5</text>
 
-      {/* Rechte Seite: ESP32-S3 Eingänge + 4,7 kΩ OneWire Pull-up + OLED + Taster */}
-      <rect x="630" y="96" width="300" height="184" rx="8" fill="#ffffff" stroke="#475569" strokeWidth="1.8" />
-      <text x="646" y="116" fontSize="10.5" fontWeight="700" fill="#0f172a">
-        ESP32-S3-DevKitC-1 Anschlüsse
+      {/* Rechte Seite: ESP32-S3 Eingänge (links) + klar getrennter 4,7 kΩ OneWire-Pull-up (rechts außen!) */}
+      <rect x="672" y="96" width="210" height="184" rx="8" fill="#ffffff" stroke="#475569" strokeWidth="1.8" />
+      <text x="684" y="114" fontSize="10" fontWeight="700" fill="#0f172a">
+        ESP32-S3-DevKitC-1
       </text>
-      <text x="646" y="135" fontSize="9.5" fill="#b45309">• Pin 3V3 (Versorgung für Sensor &amp; Pull-up)</text>
-      <text x="646" y="162" fontSize="9.5" fill="#1e293b">• Pin GND (+ einseitiger Kabelschirm)</text>
-      <text x="646" y="194" fontSize="9.5" fill="#047857">• GPIO5 (HX711 DT, 3,3-V-Pegel)</text>
-      <text x="646" y="226" fontSize="9.5" fill="#a16207">• GPIO4 (HX711 SCK)</text>
-      <text x="646" y="258" fontSize="9.5" fill="#0369a1">• GPIO6 (DS18B20 DQ)</text>
+      <text x="684" y="131" fontSize="9" fill="#b45309">• 3V3 (Sensor + Pull-up)</text>
+      <text x="684" y="162" fontSize="9" fill="#1e293b">• GND (+ Kabelschirm)</text>
+      <text x="684" y="194" fontSize="9" fill="#047857">• GPIO5 ← HX711 DT</text>
+      <text x="684" y="226" fontSize="9" fill="#a16207">• GPIO4 → HX711 SCK</text>
+      <text x="684" y="258" fontSize="9" fill="#0369a1">• GPIO6 ↔ DS18B20 DQ</text>
 
-      {/* 4,7 kΩ Pull-up zwischen GPIO6 (y=254) und +3,3V (y=126) */}
-      <circle cx="888" cy="126" r="3.5" fill="#d97706" />
-      <circle cx="888" cy="254" r="3.5" fill="#0284c7" />
-      <line x1="630" y1="126" x2="888" y2="126" stroke="#d97706" strokeWidth="1.4" strokeDasharray="3 2" />
-      <line x1="630" y1="254" x2="888" y2="254" stroke="#0284c7" strokeWidth="1.4" strokeDasharray="3 2" />
-      <line x1="888" y1="126" x2="888" y2="164" stroke="#d97706" strokeWidth="1.8" />
-      <rect x="879" y="164" width="18" height="50" fill="#fef3c7" stroke="#b45309" strokeWidth="1.8" />
-      <line x1="888" y1="214" x2="888" y2="254" stroke="#0284c7" strokeWidth="1.8" />
-      <text x="873" y="193" textAnchor="end" fontSize="9.5" fontWeight="700" fill="#b45309">
-        4,7 kΩ Pull-up!
+      {/* 4,7 kΩ OneWire-Pull-up rechts außerhalb der Textbox zwischen 3V3 (y=126) und GPIO6/DQ (y=254) */}
+      <line x1="882" y1="126" x2="914" y2="126" stroke="#d97706" strokeWidth="2" />
+      <line x1="882" y1="254" x2="914" y2="254" stroke="#0284c7" strokeWidth="2" />
+      <circle cx="914" cy="126" r="3.5" fill="#d97706" />
+      <circle cx="914" cy="254" r="3.5" fill="#0284c7" />
+      <line x1="914" y1="126" x2="914" y2="164" stroke="#d97706" strokeWidth="2" />
+      <rect x="904" y="164" width="20" height="52" fill="#fef3c7" stroke="#b45309" strokeWidth="1.8" />
+      <line x1="914" y1="216" x2="914" y2="254" stroke="#0284c7" strokeWidth="2" />
+      <text x="914" y="84" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#b45309">
+        OneWire
+      </text>
+      <text x="914" y="96" textAnchor="middle" fontSize="8.8" fontWeight="700" fill="#b45309">
+        4,7 kΩ
+      </text>
+      <text x="914" y="272" textAnchor="middle" fontSize="8.5" fontWeight="700" fill="#0369a1">
+        DQ→3V3
       </text>
 
       {/* OLED + Taster Box unten rechts */}

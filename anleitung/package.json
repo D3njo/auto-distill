@@ -1,10 +1,10 @@
 {
   "name": "auto-distill-anleitung",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 4173",
-    "build": "next build && cp -r out/. public/",
+    "build": "rm -rf public/_next public/index.html public/404.html public/index.txt && next build && cp -r out/. public/",
     "start": "node server.js"
   },
   "dependencies": {

@@ -113,6 +113,8 @@ class DestilleViewModel : ViewModel() {
     private var scanner: BluetoothLeScanner? = null
     private var scanCallback: ScanCallback? = null
     private var demoJob: Job? = null
+    private val bleRxBuffer = StringBuilder()
+    private var demoTestStage = 0
 
     private val main = Handler(Looper.getMainLooper())
     private val http = OkHttpClient.Builder()
@@ -124,7 +126,23 @@ class DestilleViewModel : ViewModel() {
         get() = linkMode == LinkMode.BLE || linkMode == LinkMode.WIFI || linkMode == LinkMode.DEMO
 
     private fun onIncomingJson(text: String) {
-        main.post { parseIncoming(text) }
+        main.post { parseIncoming(text.trim()) }
+    }
+
+    private fun onBleChunk(chunk: String) {
+        main.post {
+            bleRxBuffer.append(chunk)
+            while (true) {
+                val nl = bleRxBuffer.indexOf('\n')
+                if (nl < 0) break
+                val line = bleRxBuffer.substring(0, nl).trim()
+                bleRxBuffer.delete(0, nl + 1)
+                if (line.isNotEmpty()) parseIncoming(line)
+            }
+            if (bleRxBuffer.length > 8192) {
+                bleRxBuffer.clear()
+            }
+        }
     }
 
     private fun parseIncoming(text: String) {
@@ -149,8 +167,8 @@ class DestilleViewModel : ViewModel() {
                 }
                 calibration = calibration.copy(
                     calibrated = json.optBoolean("calibrated"),
-                    air = if (json.has("air") && !json.isNull("air")) json.optLong("air") else calibration.air,
-                    water = if (json.has("water") && !json.isNull("water")) json.optLong("water") else calibration.water,
+                    air = if (json.has("air") && !json.isNull("air")) json.optLong("air") else null,
+                    water = if (json.has("water") && !json.isNull("water")) json.optLong("water") else null,
                     waterTemp = json.optDouble("water_temp", 20.0).toFloat(),
                     refTemp = json.optDouble("ref", 20.0).toFloat(),
                     points = pts.sortedBy { it.density },
@@ -336,13 +354,21 @@ class DestilleViewModel : ViewModel() {
 
     @SuppressLint("MissingPermission")
     private fun closeLinks() {
+        bleRxBuffer.clear()
         runCatching { socket?.close(1000, "disconnect") }
         socket = null
         runCatching { gatt?.close() }
         gatt = null
     }
 
-    private fun hasBlePermissions(context: Context): Boolean {
+    override fun onCleared() {
+        stopDemo()
+        stopBleScan()
+        closeLinks()
+        super.onCleared()
+    }
+
+    fun hasBlePermissions(context: Context): Boolean {
         val needed = if (Build.VERSION.SDK_INT >= 31) {
             arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
         } else {
@@ -356,13 +382,15 @@ class DestilleViewModel : ViewModel() {
         override fun onConnectionStateChange(g: BluetoothGatt, status: Int, newState: Int) {
             if (newState == BluetoothProfile.STATE_CONNECTED) {
                 main.post {
+                    bleRxBuffer.clear()
                     linkMode = LinkMode.BLE
                     linkLabel = "BLE · ${g.device.name ?: "Destille"}"
                 }
-                if (!g.requestMtu(247)) g.discoverServices()
+                if (!g.requestMtu(517)) g.discoverServices()
             } else if (newState == BluetoothProfile.STATE_DISCONNECTED) {
                 main.post {
                     if (gatt == g) {
+                        bleRxBuffer.clear()
                         linkMode = LinkMode.DISCONNECTED
                         linkLabel = "BLE getrennt"
                         gatt = null
@@ -390,8 +418,19 @@ class DestilleViewModel : ViewModel() {
                     @Suppress("DEPRECATION")
                     g.writeDescriptor(desc)
                 }
+            } else {
+                main.postDelayed({ send("show") }, 150)
             }
-            main.postDelayed({ send("show") }, 250)
+        }
+
+        override fun onDescriptorWrite(
+            g: BluetoothGatt,
+            descriptor: BluetoothGattDescriptor,
+            status: Int,
+        ) {
+            if (descriptor.uuid == CccdUuid) {
+                main.postDelayed({ send("show") }, 80)
+            }
         }
 
         override fun onCharacteristicChanged(
@@ -399,7 +438,7 @@ class DestilleViewModel : ViewModel() {
             characteristic: BluetoothGattCharacteristic,
             value: ByteArray,
         ) {
-            onIncomingJson(value.toString(Charsets.UTF_8))
+            onBleChunk(value.toString(Charsets.UTF_8))
         }
 
         @Deprecated("API 32")
@@ -408,7 +447,7 @@ class DestilleViewModel : ViewModel() {
             characteristic: BluetoothGattCharacteristic,
         ) {
             @Suppress("DEPRECATION")
-            onIncomingJson(characteristic.value?.toString(Charsets.UTF_8) ?: return)
+            onBleChunk(characteristic.value?.toString(Charsets.UTF_8) ?: return)
         }
     }
 
@@ -532,14 +571,53 @@ class DestilleViewModel : ViewModel() {
                     .sortedBy { it.density }
                 calibration = calibration.copy(points = merged, lastAck = "Stützstelle %.1f %% vol übernommen".format(abv))
             }
+            "clear" -> {
+                if (demoPhase != "BEREIT") {
+                    calibration = calibration.copy(lastAck = "nur in BEREIT")
+                    return
+                }
+                calibration = calibration.copy(
+                    calibrated = false,
+                    points = emptyList(),
+                    issues = listOf("Mindestens zwei Punkte der Alkohol-Kennlinie fehlen."),
+                    lastAck = "punkte geloescht",
+                )
+            }
             "arm" -> {
                 calibration = calibration.copy(calibrated = true, issues = emptyList(), lastAck = "Kennlinie geprüft & scharfgeschaltet")
             }
             "disarm" -> {
                 calibration = calibration.copy(calibrated = false, issues = listOf("Manuell gesperrt"), lastAck = "Heizfreigabe gesperrt")
+                if (demoPhase == "HEIZEN" || demoPhase == "LAUF") {
+                    demoPhase = "STOERUNG"
+                    recordTelemetry(
+                        telemetry.copy(state = "STOERUNG", watts = 0, relay = false, message = "Kalibrierung"),
+                    )
+                }
             }
             "test" -> {
-                calibration = calibration.copy(lastAck = "2-s-Relais-Selbsttest ausgeführt")
+                if (demoPhase != "BEREIT" && demoPhase != "TEST") {
+                    calibration = calibration.copy(lastAck = "Test nur im Zustand BEREIT möglich")
+                    return
+                }
+                demoTestStage = (demoTestStage + 1) % 4
+                val duty = listOf(0, 30, 60, 100)[demoTestStage]
+                if (duty == 0) {
+                    demoPhase = "BEREIT"
+                    calibration = calibration.copy(lastAck = "Test beendet · Relais offen")
+                } else {
+                    demoPhase = "TEST"
+                    val watts = duty * 8
+                    calibration = calibration.copy(lastAck = "Teststufe $duty % ($watts W)")
+                    recordTelemetry(
+                        telemetry.copy(
+                            state = "TEST",
+                            watts = watts,
+                            relay = true,
+                            message = "Test $duty %",
+                        )
+                    )
+                }
             }
             "wlan" -> {
                 val s = extras["ssid"]?.toString().orEmpty()
@@ -553,6 +631,7 @@ class DestilleViewModel : ViewModel() {
         rawJitter = 28L
         when (demoPhase) {
             "BEREIT" -> {
+                demoTestStage = 0
                 recordTelemetry(
                     Telemetry(
                         state = "BEREIT",
@@ -640,11 +719,23 @@ class DestilleViewModel : ViewModel() {
                 )
             }
             "STOERUNG" -> {
+                demoTestStage = 0
                 recordTelemetry(
                     telemetry.copy(
                         state = "STOERUNG",
                         watts = 0,
                         relay = false,
+                    )
+                )
+            }
+            "TEST" -> {
+                val duty = listOf(0, 30, 60, 100)[demoTestStage]
+                recordTelemetry(
+                    telemetry.copy(
+                        state = "TEST",
+                        watts = duty * 8,
+                        relay = duty > 0,
+                        message = "Test $duty %",
                     )
                 )
             }

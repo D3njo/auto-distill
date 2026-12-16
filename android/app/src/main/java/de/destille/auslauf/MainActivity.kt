@@ -55,10 +55,18 @@ private enum class AppTab(val label: String, val glyph: String) {
 
 class MainActivity : ComponentActivity() {
     private val viewModel: DestilleViewModel by viewModels()
+    private var startScanOnGrant = false
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
-    ) {}
+    ) { result ->
+        if (startScanOnGrant && result.values.isNotEmpty() && result.values.all { it }) {
+            startScanOnGrant = false
+            viewModel.startBleScan(this, autoConnectDestille = true)
+        } else {
+            startScanOnGrant = false
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,7 +74,7 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(BeerBotColors.BgCanvas.toArgb()),
             navigationBarStyle = SystemBarStyle.dark(BeerBotColors.BrickSurface.toArgb()),
         )
-        requestBlePermissions()
+        requestBlePermissions(autoScan = false)
 
         setContent {
             BeerBotTheme {
@@ -74,14 +82,15 @@ class MainActivity : ComponentActivity() {
                     BeerBotAppShell(
                         vm = viewModel,
                         activity = this,
-                        onRequestPermissions = { requestBlePermissions() },
+                        onRequestPermissions = { requestBlePermissions(autoScan = true) },
                     )
                 }
             }
         }
     }
 
-    private fun requestBlePermissions() {
+    private fun requestBlePermissions(autoScan: Boolean) {
+        startScanOnGrant = autoScan
         val perms = if (Build.VERSION.SDK_INT >= 31) {
             arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
         } else {

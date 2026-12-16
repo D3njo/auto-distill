@@ -32,7 +32,7 @@ tpu_pad_t       = 2.0;   // 2,0 mm TPU-Dämpfungseinlage links/rechts gegen Lüf
 cup_od          = 52.0;  // Außendurchmesser Becherglas (100 ml hohe Form ~48-52 mm)
 cup_x           = 38.0;  // Seitlicher Versatz der Messachse (+X) neben dem VEVOR-Tropfröhrchen
 cup_y           = 16.0;  // Vorversatz (+Y), damit der Korb frei vor den hinteren Tragschienen hängt
-drop_h          = 78.0;  // Abstand Unterkante Edelstahlblock bis Korbboden
+drop_h          = 94.0;  // Abstand Unterkante Edelstahlblock bis Korbboden (lässt 14-mm-Röhrchen + Trichter frei)
 
 // --- Parameter Steuergehäuse (210 x 146 x 82 mm) ---
 box_w           = 210.0;
@@ -152,19 +152,19 @@ module tub() {
             translate([16, 86, wall - 1.0]) cube([50, 3.0, 6.0]);
             translate([16, 115, wall - 1.0]) cube([50, 3.0, 6.0]);
 
-            // ESP32-S3-DevKitC-1 N8 Wiege (69 x 28 mm) in der Logikkammer
-            translate([98, 22, wall - 1.0])
+            // ESP32-S3-DevKitC-1 N8 Wiege (69 x 28 mm) vorne in der Logikkammer
+            translate([96, 18, wall - 1.0])
                 cube([74, 33, 7.0]);
 
-            // HX711 Wiege (34 x 21 mm) nahe der rechten GX12-Sensorbuchse
-            translate([156, 88, wall - 1.0])
-                cube([39, 26, 6.5]);
+            // Lochraster-Treiberplatine Wiege (70 x 50 mm für 3x BC337 + STWD100) hinten in der Logikkammer
+            translate([116, 66, wall - 1.0])
+                cube([74.4, 54.4, 6.5]);
         }
 
         // Taschen in den Bauteil-Wiegen (Boden bleibt sauber geschlossen!)
-        translate([98 + 2.2, 22 + 2.2, wall + 2.0]) cube([69.6, 28.6, 6.0]);
-        translate([98 + 8.0, 21, wall + 0.8]) cube([58.0, 35.0, 2.2]); // Kabelbinder-Tunnel
-        translate([156 + 2.2, 88 + 2.2, wall + 1.8]) cube([34.6, 21.6, 6.0]);
+        translate([96 + 2.2, 18 + 2.2, wall + 2.0]) cube([69.6, 28.6, 6.0]);
+        translate([96 + 8.0, 17, wall + 0.8]) cube([58.0, 35.0, 2.2]); // Kabelbinder-Tunnel
+        translate([116 + 2.0, 66 + 2.0, wall + 1.8]) cube([70.4, 50.4, 6.0]);
 
         // Umlaufende Nut oben für die 2,4-mm-TPU-Dichtung
         translate([0, 0, box_h - groove_d])
@@ -297,10 +297,10 @@ module vevor_spout_mount() {
             translate([-total_u_w / 2, -12, -4.5])
                 chamfered_box(total_u_w, 24, 5.5, 4.0, ch_bot = 1.0, ch_top = 0);
 
-            // Zwei vertikale Tragschienen links/rechts hinten für den höhenverstellbaren Überlaufkorb
-            for (sx = [-total_u_w / 2, total_u_w / 2 - 7.0]) {
+            // Zwei vertikale Tragschienen links/rechts hinten (Mitten bei X = +-21,2 mm) für den Überlaufkorb
+            for (sx = [-total_u_w / 2, total_u_w / 2 - 9.0]) {
                 translate([sx, -u_depth / 2, -30])
-                    chamfered_box(7.0, 14.0, 33.0, 2.2, ch_bot = 0.8, ch_top = 0);
+                    chamfered_box(9.0, 12.0, 33.0, 2.2, ch_bot = 0.8, ch_top = 0);
             }
 
             // B) Seitlicher Cantilever-Ausleger (+X, Zentriert auf Y = cup_y) für die 100-g-Wägezelle
@@ -352,12 +352,14 @@ module vevor_spout_mount() {
                 rotate([0, 90, 0]) m3_nut_pocket(3.0);
         }
 
-        // Langlöcher in den beiden unteren Tragschienen zur Höhenfeinjustage des Überlaufkorbs (2x M3)
-        for (sx = [-total_u_w / 2 + 3.5, total_u_w / 2 - 3.5]) {
+        // Langlöcher + verdrehsichere M3-Mutternführungen in den beiden hinteren Tragschienen (X = +-21,2 mm)
+        for (sx = [-total_u_w / 2 + 4.5, total_u_w / 2 - 4.5]) {
             hull() {
-                translate([sx, -u_depth / 2 - 2, -12]) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 18);
-                translate([sx, -u_depth / 2 - 2, -23]) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 18);
+                translate([sx, -u_depth / 2 - 2, -12]) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 16);
+                translate([sx, -u_depth / 2 - 2, -23]) rotate([-90, 0, 0]) cylinder(d = 3.4, h = 16);
             }
+            translate([sx - 2.85, -u_depth / 2 + 8.8, -26.5])
+                cube([5.7, 3.6, 18.0]);
         }
 
         // Auflage-Tasche & Langloch-Verschraubung für 100-g-Wägezelle (festes Ende links, freies Messende über cup_x)
@@ -404,99 +406,100 @@ module vevor_overflow_basket() {
     jaw_wall = 5.5;
     total_u_w = inner_w + 2 * jaw_wall;
     u_depth = spout_block_d + 6.0;
-    ring_id = cup_od + 1.6;
+    ring_id = cup_od + 1.6; // 53,6 mm (nimmt 52-mm-Becherglas + 53,0-mm-Becherdeckel zentriert auf)
     ring_od = ring_id + 7.0;
 
     difference() {
         union() {
-            // Zwei vertikale Laschen außen neben den Tragschienen der VEVOR-Klemme + untere Querbrücke
-            for (sx = [-total_u_w / 2 - 5.5, total_u_w / 2]) {
-                translate([sx, -u_depth / 2, 0])
-                    chamfered_box(5.5, 14.0, drop_h - 14, 2.0, ch_bot = 0.8, ch_top = 0.8);
+            // Zwei vertikale Laschen direkt hinter den Tragschienen der VEVOR-Klemme (fluchtend auf X = +-21,2 mm)
+            for (sx = [-total_u_w / 2, total_u_w / 2 - 9.0]) {
+                translate([sx, -u_depth / 2 - 6.0, 0])
+                    chamfered_box(9.0, 6.0, drop_h - 14, 2.0, ch_bot = 0.8, ch_top = 0.8);
             }
-            translate([-total_u_w / 2 - 5.5, -u_depth / 2, 0])
-                chamfered_box(total_u_w + 11.0, 10.0, 14.0, 2.5, ch_bot = 0.8, ch_top = 0);
+            translate([-total_u_w / 2, -u_depth / 2 - 6.0, 0])
+                chamfered_box(total_u_w, 12.0, 14.0, 2.5, ch_bot = 0.8, ch_top = 0);
 
             // Schräger Tragarm von der unteren Querbrücke nach vorne/rechts zum Becherkorb (cup_x, cup_y)
             hull() {
-                translate([0, -u_depth / 2, 0]) cube([total_u_w / 2 + 5.5, 10.0, 12.0]);
+                translate([0, -u_depth / 2 - 6.0, 0]) cube([total_u_w / 2, 12.0, 12.0]);
                 translate([cup_x, cup_y, 0]) cylinder(d = ring_od, h = 12.0);
             }
 
-            // Becherkorb: Bodenring + oberer Führungsring + 3 vertikale Stege (freie Sicht aufs Glas!)
+            // Becherkorb: Bodenring + oberer Zentrierring (ragt 3 mm über den Glasrand zur Deckelzentrierung)
             translate([cup_x, cup_y, 0]) {
                 cylinder(d = ring_od, h = 8.0);
-                translate([0, 0, 42.0]) cylinder(d = ring_od, h = 8.0);
+                translate([0, 0, 44.0]) cylinder(d = ring_od, h = 12.5);
                 for (ang = [35, 155, 265]) {
                     rotate([0, 0, ang])
                         translate([ring_id / 2 - 0.8, -4.0, 0])
-                            cube([4.5, 8.0, 50.0]);
+                            cube([4.5, 8.0, 56.5]);
                 }
             }
         }
 
-        // Aufnahme für das Borosilikat-Becherglas (liegt bei cup_y = 16 komplett frei vor den Tragschienen!)
+        // Aufnahme für das Borosilikat-Becherglas + oben eingelegter Becherdeckel (Ø 53,6 mm)
         translate([cup_x, cup_y, 3.2])
             cylinder(d = ring_id, h = 60.0);
         translate([cup_x, cup_y, -2])
             cylinder(d = ring_id - 9.0, h = 10.0);
 
         // Seitliche Öffnung vorne (+Y) im oberen Ring für den Überlauf-Ausguss ins Sammelglas
-        translate([cup_x - 9, cup_y + 4, 36])
-            cube([18, ring_od, 18]);
+        translate([cup_x - 9, cup_y + 4, 38])
+            cube([18, ring_od, 22]);
 
-        // 2x M3-Befestigungslöcher oben an den Laschen
-        for (sx_outer = [-total_u_w / 2 - 2.75, total_u_w / 2 + 2.75]) {
-            translate([sx_outer, -u_depth / 2 - 2, drop_h - 22])
-                rotate([-90, 0, 0]) cylinder(d = 3.4, h = 18);
+        // Je 2x M3-Befestigungslöcher oben an den Laschen (exakt fluchtend mit X = +-21,2 mm der Schienen-Langlöcher!)
+        for (sx_bolt = [-total_u_w / 2 + 4.5, total_u_w / 2 - 4.5]) {
+            for (sz_bolt = [drop_h - 20, drop_h - 29]) {
+                translate([sx_bolt, -u_depth / 2 - 8, sz_bolt])
+                    rotate([-90, 0, 0]) cylinder(d = 3.4, h = 12);
+            }
         }
     }
 }
 
 // ============================================================================
-// 7. Becherdeckel mit Boden-Einlauftrichter vom VEVOR-Röhrchen (becherdeckel.stl)
+// 7. Becherdeckel mit offenem Einlauftrichter vom VEVOR-Röhrchen (becherdeckel.stl)
+//    100 % ebene Z=0-Unterseite (stützfrei druckbar, Drucklage == Einbaulage!).
+//    Ein Ø 8 mm (innen 6 mm) Silikonschlauch wird von unten in die Klemmbuchse
+//    (-16, -7) gesteckt und führt das frische Destillat bis auf den Becherboden.
 // ============================================================================
 
 module beaker_lid() {
-    lid_od = cup_od + 5.0;
-    plug_od = cup_od - 4.2;
+    lid_od = cup_od + 1.0; // 53,0 mm -> zentriert sich spielfrei im oberen Ring des Überlaufkorbs (Ø 53,6 mm)
+    tube_x = -16.0;        // Schlauch-Einlauf im Inneren des Bechers (r = 17,5 mm < 24 mm Becher-Innenradius)
+    tube_y = -7.0;
 
     difference() {
         union() {
-            cylinder(d = lid_od, h = 3.0);
-            translate([0, 0, 3.0]) cylinder(d = plug_od, h = 6.0);
+            // Grundscheibe auf dem Becherglasrand (Z = 0..4,0 mm)
+            cylinder(d = lid_od, h = 4.0);
 
-            // Seitlicher Auffangtrichter-Ausleger rüber unter das VEVOR-Auslaufröhrchen (-cup_x, +cup_y nach Spiegeln)
+            // Schräger Rinnenkörper vom VEVOR-Auslaufröhrchen (-cup_x, -cup_y) zur Schlauchbuchse (tube_x, tube_y)
             hull() {
-                cylinder(d = 20, h = 3.0);
-                translate([-cup_x, cup_y, 0]) cylinder(d = 22, h = 3.0);
+                translate([-cup_x, -cup_y, 0]) cylinder(d = 26.0, h = 14.5);
+                translate([tube_x, tube_y, 0]) cylinder(d = 16.0, h = 9.5);
             }
-            translate([-cup_x, cup_y, 0])
-                cylinder(d1 = 22, d2 = 26, h = 11.0);
-
-            // Schlauchtülle für platinvernetzten Silikonschlauch (Ø 8 mm innen -> bis auf den Becherboden)
-            translate([-plug_od / 2 + 7.0, 5.0, 3.0])
-                cylinder(d = 9.5, h = 12.0);
         }
 
-        // Mittiges reibungsfreies Durchgangsloch (Ø 5,5 mm) für den 0,3-mm-Senkkörperdraht
-        translate([0, 0, -2]) cylinder(d = 5.5, h = 16);
+        // Mittiges reibungsfreies Durchgangsloch (Ø 5,5 mm) für den 0,3-mm-Senkkörperdraht auf (cup_x, cup_y)
+        translate([0, 0, -1]) cylinder(d = 5.5, h = 16);
 
-        // Trichterhohlraum + Zulaufkanal zum Bodenschlauch
-        translate([-cup_x, cup_y, 2.2])
-            cylinder(d1 = 7.0, d2 = 22.0, h = 9.5);
+        // Durchführung für die Ø 6 mm Edelstahl-Tauchhülse (DS18B20) bei (+18, 0) -> (probe_x, cup_y)
+        translate([18.0, 0, -1]) cylinder(d = 6.5, h = 16);
+
+        // Oben offener Auffangtrichter exakt unter dem VEVOR-Auslaufröhrchen (-cup_x, -cup_y) -> Welt (0, 0)
+        // mit Gefälle direkt in den Silikonschlauch-Einlauf (tube_x, tube_y)
         hull() {
-            translate([-cup_x, cup_y, 2.4]) sphere(d = 6.5);
-            translate([-plug_od / 2 + 7.0, 5.0, 2.4]) sphere(d = 6.5);
+            translate([-cup_x, -cup_y, 10.0]) cylinder(d1 = 15.0, d2 = 22.0, h = 6.0);
+            translate([tube_x, tube_y, 5.5]) cylinder(d1 = 6.4, d2 = 11.0, h = 5.5);
         }
-        translate([-plug_od / 2 + 7.0, 5.0, -1])
-            cylinder(d = 6.2, h = 18.0);
 
-        // Durchführung für die Ø 6 mm Edelstahl-Tauchhülse (DS18B20) bei +18 mm
-        translate([18.0, 0, -2]) cylinder(d = 6.5, h = 14);
+        // Durchlaufbohrung oben (Ø 6,2 mm) + Klemmsitz unten (Ø 8,3 mm, Z = 0..5,0 mm) für Ø 8 mm Silikonschlauch
+        translate([tube_x, tube_y, -1]) cylinder(d = 6.2, h = 13.0);
+        translate([tube_x, tube_y, -0.5]) cylinder(d = 8.3, h = 5.5);
 
-        // Überlauf-Kerbe (+Y bzw. nach dem Umdrehen vorne), damit Destillat definiert ins Sammelglas abläuft
-        translate([-7, -lid_od / 2 - 2, -1]) cube([14, 10, 12]);
+        // Überlauf-Kerbe vorne (+Y), fluchtend mit dem Ausguss des Becherglases und Überlaufkorbs
+        translate([-7.5, lid_od / 2 - 6.0, -1]) cube([15.0, 10.0, 10.0]);
     }
 }
 
@@ -532,11 +535,10 @@ module assembly_preview() {
     }
     // Klemme + Ausleger
     vevor_spout_mount();
-    // Überlaufkorb darunter (0,6 mm Luftspalt an den Laschen für sauberes 2-Manifold)
-    translate([0, -0.6, -drop_h + 10]) vevor_overflow_basket();
-    // Becherdeckel + Trichter über dem Korb
-    translate([cup_x, cup_y, -drop_h + 10 + 58])
-        mirror([0, 0, 1]) beaker_lid();
+    // Überlaufkorb direkt hinter den Tragschienen (0,6 mm Luftspalt für sauberes 2-Manifold)
+    translate([0, -0.6, -drop_h + 7]) vevor_overflow_basket();
+    // Becherdeckel + Trichter aufrecht über dem Korb (Trichteröffnung exakt unter (0, 0) VEVOR-Röhrchen!)
+    translate([cup_x, cup_y, -drop_h + 7 + 57.5]) beaker_lid();
 }
 
 // ============================================================================

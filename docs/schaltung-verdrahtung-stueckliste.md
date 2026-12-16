@@ -44,10 +44,10 @@ PE ─────────────────────────�
 | Datei | Material | Maße | Zweck |
 |---|---|---|---|
 | `vevor_passtest.stl` | PETG / PLA | `60 × 56 × 4 mm` | 5-Minuten-Prüflehre für VEVOR-Edelstahlblock, Röhrchen & 12-mm-Taster |
-| `vevor_auslauf_halterung.stl` | PETG | `98 × 54 × 58 mm` | U-Klemmschelle mit Wägezellen-Ausleger, Tropfdach & `Ø 6 mm` Fühlerhülse |
+| `vevor_auslauf_halterung.stl` | PETG | `90 × 56 × 58 mm` | U-Klemmschelle mit Wägezellen-Ausleger, Tropfdach & `Ø 6 mm` Fühlerhülse |
 | `vevor_tpu_polster.stl` (2×) | TPU 95A | `40 × 26 × 2 mm` | Vibrationsdämpfung & Kratzschutz am gebürsteten Edelstahl-Auslauf |
-| `vevor_ueberlauf_korb.stl` | PETG | `100 × 70 × 64 mm` | Höhenverstellbarer Korb für 100-ml-Borosilikat-Becherglas (hohe Form) |
-| `becherdeckel.stl` | PETG / PP | `82 × 57 × 15 mm` | Seitlicher Tropf-Auffangtrichter mit 8-mm-Silikonschlauch-Tülle zum Becherboden |
-| `wanne.stl` | PETG | `210 × 146 × 82 mm` | Abgerundetes Zweikammer-Steuergehäuse (`R = 8 mm`) mit DevKit-/HX711-Wiege |
+| `vevor_ueberlauf_korb.stl` | PETG | `94 × 76 × 80 mm` | Höhenverstellbarer Korb (`X = ±21,2 mm`) für 100-ml-Becherglas + Deckelzentrierung |
+| `becherdeckel.stl` | PETG / PP | `78 × 54 × 14,5 mm` | Stützfrei aufrecht druckbarer Auffangtrichter mit `Ø 8 mm` Silikonschlauch-Sitz zum Becherboden |
+| `wanne.stl` | PETG | `210 × 146 × 82 mm` | Abgerundetes Zweikammer-Steuergehäuse (`R = 8 mm`) mit DevKit- & `70 × 50 mm`-Platinenwiege |
 | `deckel.stl` | PETG | `210 × 146 × 7,2 mm` | Gehäusedeckel mit Dichtfeder, OLED-Scheibentasche & `START`/`STOP`-Prägung |
 | `dichtung.stl` | TPU 95A | `203,9 × 139,9 × 2,2 mm` | Umlaufende Deckeldichtung (100 % Infill) |

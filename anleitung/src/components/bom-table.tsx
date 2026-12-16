@@ -79,8 +79,8 @@ export function BomTable() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Bauteil suchen (z. B. HX711, Finder)…"
-            className="w-full rounded-lg border px-3 py-1.5 text-xs sm:w-60"
+            placeholder="Bauteil suchen (HX711, Finder)…"
+            className="w-full rounded-lg border px-3 py-1.5 text-xs sm:w-64"
             style={{
               backgroundColor: "var(--bg-card)",
               borderColor: "var(--rule-strong)",

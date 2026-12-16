@@ -331,6 +331,7 @@ Controller::Controller(Calibration* cal) : cal_(cal), state_(STATE_READY), last_
 
 void Controller::request_start() { req_start_ = true; }
 void Controller::request_stop() { req_stop_ = true; }
+void Controller::request_quit() { req_quit_ = true; }
 void Controller::request_test() { req_test_ = true; }
 
 Output Controller::update(uint32_t now, bool start_down, bool stop_down, bool has_temp, float temp_c, bool has_raw,
@@ -339,6 +340,9 @@ Output Controller::update(uint32_t now, bool start_down, bool stop_down, bool ha
     buttons(now, wd_armed);
     remote(now, wd_armed);
     watchdog_interlock(wd_armed);
+    if ((same(state_, STATE_HEAT) || same(state_, STATE_RUN)) && !heat_allowed(*cal_)) {
+        latch(STATE_FAULT, "Kalibrierung");
+    }
     if (is_active(state_)) {
         sensor_timers(now, has_temp, temp_c, has_raw);
         temperature_limit(has_temp, temp_c);
@@ -447,21 +451,29 @@ void Controller::buttons(uint32_t now, bool wd_armed) {
 
 void Controller::remote(uint32_t now, bool wd_armed) {
     const bool want_stop = req_stop_;
+    const bool want_quit = req_quit_;
     const bool want_start = req_start_;
     const bool want_test = req_test_;
-    req_stop_ = req_start_ = req_test_ = false;
+    req_stop_ = req_quit_ = req_start_ = req_test_ = false;
     if (want_stop) {
-        if (is_latched(state_)) {
-            to_ready();
-        } else if (is_active(state_)) {
+        if (is_active(state_)) {
             latch(STATE_FAULT, "Stop");
         }
     }
-    if (want_test && same(state_, STATE_READY)) {
-        if (wd_armed) {
-            enter_test(now);
-        } else {
-            message_ = "Watchdog aus";
+    if (want_quit && !want_stop) {
+        if (is_latched(state_)) {
+            to_ready();
+        }
+    }
+    if (want_test) {
+        if (same(state_, STATE_READY)) {
+            if (wd_armed) {
+                enter_test(now);
+            } else {
+                message_ = "Watchdog aus";
+            }
+        } else if (same(state_, STATE_TEST)) {
+            cycle_test();
         }
     }
     if (want_start && same(state_, STATE_READY)) {

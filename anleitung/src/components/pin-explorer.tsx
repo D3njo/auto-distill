@@ -34,6 +34,22 @@ export function PinExplorer() {
   const activeGroupMeta =
     PIN_GROUPS.find((g) => g.id === selectedGroup) ?? PIN_GROUPS[0];
 
+  const shortSilkscreen = (pin: DevKitPin, side: "left" | "right") => {
+    if (pin.group === "strap") {
+      return side === "left" ? `✕ ${pin.label}` : `${pin.label} ✕`;
+    }
+    if (pin.signal && pin.group !== "unused" && pin.group !== "power") {
+      const cleanSig = pin.signal
+        .replace(/^PIN_/, "")
+        .replace(/\s*\([^)]*\)/g, "")
+        .replace("Hardware-Reset", "RESET")
+        .trim();
+      if (cleanSig.toUpperCase() === pin.label.toUpperCase()) return pin.label;
+      return side === "left" ? `${cleanSig} · ${pin.label}` : `${pin.label} · ${cleanSig}`;
+    }
+    return pin.label;
+  };
+
   return (
     <div className="space-y-4">
       {/* Gruppen-Filter-Pills */}
@@ -90,8 +106,8 @@ export function PinExplorer() {
             borderColor: "var(--rule)",
           }}
         >
-          <div style={{ minWidth: "560px" }}>
-            <svg viewBox="0 0 620 630" className="w-full select-none font-mono">
+          <div style={{ minWidth: "480px" }}>
+            <svg viewBox="-55 0 730 630" className="w-full select-none font-mono">
               {/* PCB Grundkörper ESP32-S3-DevKitC-1 N8 */}
               <rect
                 x="175"
@@ -185,9 +201,9 @@ export function PinExplorer() {
                   >
                     {sel && (
                       <rect
-                        x="8"
+                        x="-20"
                         y={y - 9.5}
-                        width="196"
+                        width="224"
                         height="19"
                         rx="5"
                         fill={col}
@@ -218,13 +234,9 @@ export function PinExplorer() {
                       textAnchor="end"
                       fontSize="10"
                       fontWeight={hi ? "700" : "500"}
-                      fill={pin.group === "strap" ? "#b91c1c" : "var(--ink)"}
+                      fill={pin.group === "strap" ? "var(--danger)" : "var(--ink)"}
                     >
-                      {pin.group === "strap"
-                        ? `✕ ${pin.label}`
-                        : pin.signal && pin.group !== "unused" && pin.group !== "power"
-                        ? `${pin.signal.replace("PIN_", "")} · ${pin.label}`
-                        : pin.label}
+                      {shortSilkscreen(pin, "left")}
                     </text>
                   </g>
                 );
@@ -249,7 +261,7 @@ export function PinExplorer() {
                       <rect
                         x="416"
                         y={y - 9.5}
-                        width="196"
+                        width="224"
                         height="19"
                         rx="5"
                         fill={col}
@@ -279,13 +291,9 @@ export function PinExplorer() {
                       y={y + 3.5}
                       fontSize="10"
                       fontWeight={hi ? "700" : "500"}
-                      fill={pin.group === "strap" ? "#b91c1c" : "var(--ink)"}
+                      fill={pin.group === "strap" ? "var(--danger)" : "var(--ink)"}
                     >
-                      {pin.group === "strap"
-                        ? `${pin.label} ✕`
-                        : pin.signal && pin.group !== "unused" && pin.group !== "power"
-                        ? `${pin.label} · ${pin.signal.replace("PIN_", "")}`
-                        : pin.label}
+                      {shortSilkscreen(pin, "right")}
                     </text>
                   </g>
                 );

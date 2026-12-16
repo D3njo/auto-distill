@@ -23,7 +23,7 @@ export default function GuidePage() {
             style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--rule)" }}
           >
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--moss)" }} />
-            <span>Ausgelegt für VEVOR 4L / 800 W Tischdestille · ESP32-S3 N8 · Release v1.1.0</span>
+            <span>Ausgelegt für VEVOR 4L / 800 W Tischdestille · ESP32-S3 N8 · Release v1.2.0</span>
           </div>
 
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -311,7 +311,7 @@ export default function GuidePage() {
         >
           <div className="grid gap-4 md:grid-cols-2">
             <div
-              className="rounded-xl border p-5"
+              className="min-w-0 rounded-xl border p-5"
               style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--rule)" }}
             >
               <div className="font-mono text-xs font-bold uppercase" style={{ color: "var(--copper)" }}>
@@ -324,19 +324,20 @@ export default function GuidePage() {
                 ab Adresse <Code>0x0</Code>:
               </p>
               <pre
-                className="mt-3 overflow-x-auto rounded-lg border p-3 font-mono text-xs"
+                className="mt-3 max-w-full overflow-x-auto rounded-lg border p-3 font-mono text-xs"
                 style={{ backgroundColor: "var(--bg-subtle)", borderColor: "var(--rule)" }}
               >
                 esptool.py --chip esp32s3 write_flash 0x0 destille-flash.bin
               </pre>
               <div className="mt-4 flex flex-wrap gap-2">
                 <a
-                  href="/firmware/destille-flash.bin"
-                  download
+                  href="https://github.com/D3njo/auto-distill/releases/download/v1.2.0/destille-flash.bin"
+                  target="_blank"
+                  rel="noreferrer"
                   className="rounded-lg px-3.5 py-2 font-mono text-xs font-bold text-white"
                   style={{ backgroundColor: "var(--copper)" }}
                 >
-                  ⬇ destille-flash.bin laden
+                  ⬇ destille-flash.bin (Release v1.2.0) ↗
                 </a>
                 <a
                   href="https://espressif.github.io/esptool-js/"
@@ -354,11 +355,11 @@ export default function GuidePage() {
             </div>
 
             <div
-              className="rounded-xl border p-5"
+              className="min-w-0 rounded-xl border p-5"
               style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--rule)" }}
             >
               <div className="font-mono text-xs font-bold uppercase" style={{ color: "var(--moss)" }}>
-                Android Cockpit v1.1.0 (BeerBot-Brick UI)
+                Android Cockpit v1.2.0 (BeerBot-Brick UI)
               </div>
               <h3 className="mt-1 text-lg font-bold">App installieren &amp; verbinden</h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
@@ -369,7 +370,7 @@ export default function GuidePage() {
               <ul className="mt-2.5 space-y-1 text-xs sm:text-sm" style={{ color: "var(--ink-muted)" }}>
                 <li>
                   • <strong>Bluetooth LE:</strong> Im Tab <em>Verbindung</em> direkt <Code>Destille</Code>{" "}
-                  antippen.
+                  antippen (unterstützt mehrteilige Kalibrierpakete auch bei kleinem BLE-MTU).
                 </li>
                 <li>
                   • <strong>Direkt-WLAN (ohne Router):</strong> Lokales Regler-WLAN <Code>Destille</Code>{" "}
@@ -379,13 +380,13 @@ export default function GuidePage() {
               </ul>
               <div className="mt-4">
                 <a
-                  href="https://github.com/D3njo/auto-distill/releases/latest"
+                  href="https://github.com/D3njo/auto-distill/releases/download/v1.2.0/Destille-release.apk"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex rounded-lg px-3.5 py-2 font-mono text-xs font-bold text-white"
                   style={{ backgroundColor: "var(--moss)" }}
                 >
-                  ⬇ Destille-release.apk (GitHub Release v1.1.0) ↗
+                  ⬇ Destille-release.apk (GitHub Release v1.2.0) ↗
                 </a>
               </div>
             </div>
@@ -399,7 +400,7 @@ export default function GuidePage() {
         className="border-t py-8 text-center font-mono text-xs"
         style={{ borderColor: "var(--rule)", color: "var(--ink-muted)" }}
       >
-        Auto-Distill v1.1.0 · VEVOR 800 W Auslauf-Dichteregelung · Quellcode &amp; CAD auf{" "}
+        Auto-Distill v1.2.0 · VEVOR 800 W Auslauf-Dichteregelung · Quellcode &amp; CAD auf{" "}
         <a
           href="https://github.com/D3njo/auto-distill"
           target="_blank"

@@ -55,55 +55,55 @@ fun CockpitScreen(
                 bgColor = BeerBotColors.CopperSoft,
                 padding = 14.dp,
             ) {
+                Text(
+                    "Noch kein ESP32-Regler gekoppelt",
+                    color = BeerBotColors.TextPrimary,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    "Verbinde per BLE/WLAN oder starte den VEVOR-Simulator.",
+                    color = BeerBotColors.TextSecondary,
+                    fontSize = 11.sp,
+                )
+                Spacer(Modifier.height(10.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(BeerBotColors.CopperAmber)
+                            .clickable { vm.startDemo() }
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Text(
-                            "Noch kein ESP32-Regler gekoppelt",
-                            color = BeerBotColors.TextPrimary,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            "Verbinde per BLE/WLAN oder starte den VEVOR-Simulator.",
-                            color = BeerBotColors.TextSecondary,
+                            "Demo starten",
+                            color = BeerBotColors.BgCanvas,
                             fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            fontFamily = FontFamily.Monospace,
                         )
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(BeerBotColors.CopperAmber)
-                                .clickable { vm.startDemo() }
-                                .padding(horizontal = 10.dp, vertical = 7.dp),
-                        ) {
-                            Text(
-                                "Demo starten",
-                                color = BeerBotColors.BgCanvas,
-                                fontSize = 11.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace,
-                            )
-                        }
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(BeerBotColors.BrickSurface)
-                                .border(1.dp, BeerBotColors.BrickBorder, RoundedCornerShape(9.dp))
-                                .clickable { onOpenConnection() }
-                                .padding(horizontal = 10.dp, vertical = 7.dp),
-                        ) {
-                            Text(
-                                "Koppeln",
-                                color = BeerBotColors.TextPrimary,
-                                fontSize = 11.sp,
-                                fontFamily = FontFamily.Monospace,
-                            )
-                        }
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(9.dp))
+                            .background(BeerBotColors.BrickSurface)
+                            .border(1.dp, BeerBotColors.BrickBorder, RoundedCornerShape(9.dp))
+                            .clickable { onOpenConnection() }
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            "BLE / WLAN koppeln",
+                            color = BeerBotColors.TextPrimary,
+                            fontSize = 11.sp,
+                            fontFamily = FontFamily.Monospace,
+                        )
                     }
                 }
             }

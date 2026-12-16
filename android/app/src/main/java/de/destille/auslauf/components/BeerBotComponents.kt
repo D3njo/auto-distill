@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -347,8 +348,9 @@ fun HoldToStartControlBar(
     val progress = remember { Animatable(0f) }
     var holding by remember { mutableStateOf(false) }
 
+    val currentOnStart by rememberUpdatedState(onStartConfirmed)
     val isLatched = state == "STOERUNG" || state == "AUS"
-    val isRunning = state == "HEIZEN" || state == "LAUF"
+    val isRunning = state == "HEIZEN" || state == "LAUF" || state == "TEST"
 
     fun vibrate(ms: Long) {
         runCatching {
@@ -394,7 +396,7 @@ fun HoldToStartControlBar(
                                 )
                                 if (progress.value >= 0.99f) {
                                     vibrate(70)
-                                    onStartConfirmed()
+                                    currentOnStart()
                                     progress.snapTo(0f)
                                 }
                             }
@@ -439,6 +441,7 @@ fun HoldToStartControlBar(
                 Column {
                     Text(
                         when {
+                            state == "TEST" -> "TESTLAUF AKTIV"
                             isRunning -> "LÄUFT AKTIV"
                             isLatched -> "ERST QUITTIEREN"
                             holding -> "HALTEN … ${(progress.value * 100).toInt()} %"

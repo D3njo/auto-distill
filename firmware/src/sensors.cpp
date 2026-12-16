@@ -35,6 +35,7 @@ bool Hx711::read(long* value) {
         return false;
     }
     long raw = 0;
+    portENTER_CRITICAL(&kMux);
     for (int i = 0; i < 24; ++i) {
         digitalWrite(sck_, HIGH);
         delayMicroseconds(1);
@@ -45,8 +46,12 @@ bool Hx711::read(long* value) {
     digitalWrite(sck_, HIGH);
     delayMicroseconds(1);
     digitalWrite(sck_, LOW);
+    portEXIT_CRITICAL(&kMux);
     if (raw & 0x800000) {
         raw -= 0x1000000;
+    }
+    if (raw == -1 || raw == -0x800000 || raw == 0x7FFFFF) {
+        return false;
     }
     *value = raw;
     return true;
@@ -116,7 +121,15 @@ bool Ds18::read_scratch(float* celsius) {
     if (raw & 0x8000) {
         raw -= 0x10000;
     }
-    *celsius = raw / 16.0f;
+    // 0x0550 (+85.0 °C) ist der DS18B20 Power-On-Reset-Default nach Kontaktwackler.
+    if (raw == 0x0550 && (!ok_ || last_ < 75.0f)) {
+        return false;
+    }
+    const float c = raw / 16.0f;
+    if (c < -25.0f || c > 125.0f) {
+        return false;
+    }
+    *celsius = c;
     return true;
 }
 

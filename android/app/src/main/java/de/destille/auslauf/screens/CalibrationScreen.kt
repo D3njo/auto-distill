@@ -176,13 +176,23 @@ fun CalibrationScreen(vm: DestilleViewModel) {
 
         // Schritt 3: Stützstellen 0–60 % vol + Kennlinien-Vorschau
         BeerBotBrick {
-            Text(
-                "SCHRITT 3 · STÜTZSTELLEN (INKL. 15,0 % PRÜFPUNKT)",
-                color = BeerBotColors.CopperAmber,
-                fontSize = 11.sp,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "SCHRITT 3 · STÜTZSTELLEN (INKL. 15,0 % PRÜFPUNKT)",
+                    color = BeerBotColors.CopperAmber,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.Monospace,
+                    modifier = Modifier.weight(1f),
+                )
+                if (cal.points.isNotEmpty()) {
+                    ActionChip("Punkte löschen") { vm.send("clear") }
+                }
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 "Prüflösung (mit Alkoholmeter bei 20 °C gemessen, z. B. 0 %, 15 %, 30 %, 45 %, 60 % vol) einfüllen, warten bis die Anzeige 'RUHIG' zeigt, und Stützstelle übernehmen.",
@@ -299,8 +309,8 @@ fun CalibrationScreen(vm: DestilleViewModel) {
 
                 WizardButton(
                     modifier = Modifier.weight(1f),
-                    title = "2s Test",
-                    subtitle = "Relais-Klick",
+                    title = "Test-Stufen",
+                    subtitle = "30→60→100→0 %",
                     accent = BeerBotColors.CoolCyan,
                 ) { vm.send("test") }
             }

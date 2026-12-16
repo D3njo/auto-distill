@@ -97,8 +97,13 @@ fun ConnectionScreen(
                     label = if (vm.scanningBle) "Stopp" else "BLE suchen",
                     accent = BeerBotColors.CopperAmber,
                 ) {
-                    onRequestBlePermissions()
-                    if (vm.scanningBle) vm.stopBleScan() else vm.startBleScan(context, autoConnectDestille = true)
+                    if (vm.scanningBle) {
+                        vm.stopBleScan()
+                    } else if (vm.hasBlePermissions(context)) {
+                        vm.startBleScan(context, autoConnectDestille = true)
+                    } else {
+                        onRequestBlePermissions()
+                    }
                 }
             }
 

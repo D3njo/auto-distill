@@ -91,7 +91,23 @@ void publish(const char* text) {
     Serial.println(text);
     g_ws.broadcastTXT(text);
     if (g_ble_up && g_tx) {
-        g_tx.notify(reinterpret_cast<const uint8_t*>(text), strlen(text));
+        // Newline-Framing + sichere BLE-Pakete <= 180 Bytes verhindert Abschneiden großer cal-Pakete.
+        const size_t total = strlen(text);
+        constexpr size_t kChunk = 180;
+        size_t offset = 0;
+        while (offset < total) {
+            const size_t rem = total - offset;
+            if (rem < kChunk) {
+                char pkt[kChunk + 2];
+                memcpy(pkt, text + offset, rem);
+                pkt[rem] = '\n';
+                g_tx.notify(reinterpret_cast<const uint8_t*>(pkt), rem + 1);
+                offset = total;
+            } else {
+                g_tx.notify(reinterpret_cast<const uint8_t*>(text + offset), kChunk);
+                offset += kChunk;
+            }
+        }
     }
 }
 
@@ -186,6 +202,14 @@ void send_cal() {
 }
 
 void add_point(float abv, bool has_density, float density) {
+    if (std::string(g_ctrl.state()) != STATE_READY) {
+        publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+        return;
+    }
+    if (abv < 0.0f || abv > 98.0f) {
+        publish("{\"t\":\"ack\",\"msg\":\"ABV unplausibel\"}");
+        return;
+    }
     if (!has_density) {
         float rho_t = 0;
         if (!g_has_raw || !g_has_temp) {
@@ -197,7 +221,7 @@ void add_point(float abv, bool has_density, float density) {
             return;
         }
         const float span = g_cal.air_raw - g_cal.water_raw;
-        if (fabsf(span) < 1.0f) {
+        if (fabsf(span) < MIN_SPAN) {
             publish("{\"t\":\"ack\",\"msg\":\"Spanne zu klein\"}");
             return;
         }
@@ -228,6 +252,10 @@ void apply_sta() {
 
 void handle_words(const String& line) {
     if (line == "air") {
+        if (std::string(g_ctrl.state()) != STATE_READY) {
+            publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+            return;
+        }
         if (!g_has_raw) {
             publish("{\"t\":\"ack\",\"msg\":\"kein Rohwert\"}");
             return;
@@ -239,6 +267,10 @@ void handle_words(const String& line) {
         return;
     }
     if (line == "water") {
+        if (std::string(g_ctrl.state()) != STATE_READY) {
+            publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+            return;
+        }
         if (!g_has_raw || !g_has_temp) {
             publish("{\"t\":\"ack\",\"msg\":\"Rohwert oder Temperatur fehlt\"}");
             return;
@@ -247,6 +279,17 @@ void handle_words(const String& line) {
         g_cal.water_raw = g_raw;
         g_cal.has_water_temp = true;
         g_cal.water_temp_c = g_temp;
+        save_cal();
+        send_cal();
+        return;
+    }
+    if (line == "clear") {
+        if (std::string(g_ctrl.state()) != STATE_READY) {
+            publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+            return;
+        }
+        g_cal.calibrated = false;
+        g_cal.points.clear();
         save_cal();
         send_cal();
         return;
@@ -287,8 +330,13 @@ void handle_words(const String& line) {
         g_ctrl.request_stop();
         return;
     }
+    if (line == "quit") {
+        g_ctrl.request_quit();
+        return;
+    }
     if (line == "test") {
-        if (std::string(g_ctrl.state()) != STATE_READY) {
+        const std::string st = g_ctrl.state();
+        if (st != STATE_READY && st != STATE_TEST) {
             publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
             return;
         }
@@ -306,6 +354,10 @@ void handle_words(const String& line) {
         return;
     }
     if (line.startsWith("ref ")) {
+        if (std::string(g_ctrl.state()) != STATE_READY) {
+            publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+            return;
+        }
         g_cal.ref_temp_c = line.substring(4).toFloat();
         save_cal();
         send_cal();
@@ -350,14 +402,18 @@ void handle_command(const char* text) {
     const char* cmd = doc["cmd"] | "";
     if (strcmp(cmd, "start") == 0) {
         handle_words("start");
-    } else if (strcmp(cmd, "stop") == 0 || strcmp(cmd, "quit") == 0) {
+    } else if (strcmp(cmd, "stop") == 0) {
         handle_words("stop");
+    } else if (strcmp(cmd, "quit") == 0) {
+        handle_words("quit");
     } else if (strcmp(cmd, "test") == 0) {
         handle_words("test");
     } else if (strcmp(cmd, "air") == 0) {
         handle_words("air");
     } else if (strcmp(cmd, "water") == 0) {
         handle_words("water");
+    } else if (strcmp(cmd, "clear") == 0) {
+        handle_words("clear");
     } else if (strcmp(cmd, "arm") == 0) {
         handle_words("arm");
     } else if (strcmp(cmd, "disarm") == 0) {
@@ -372,6 +428,10 @@ void handle_command(const char* text) {
             add_point(abv, true, doc["density"].as<float>());
         }
     } else if (strcmp(cmd, "ref") == 0) {
+        if (std::string(g_ctrl.state()) != STATE_READY) {
+            publish("{\"t\":\"ack\",\"msg\":\"nur in BEREIT\"}");
+            return;
+        }
         g_cal.ref_temp_c = doc["temp"] | 20.0f;
         save_cal();
         send_cal();
@@ -409,7 +469,7 @@ void start_radio() {
         Serial.println("BLE fehlgeschlagen");
         return;
     }
-    BLE.setMTU(247);
+    BLE.setMTU(517);
     BLEServer server = BLE.createServer();
     server.onConnect([](BLEServer, const BLEConnInfo&) { g_ble_up = true; });
     server.onDisconnect([](BLEServer live, const BLEConnInfo&, uint8_t) {

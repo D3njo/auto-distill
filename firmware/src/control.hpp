@@ -105,6 +105,7 @@ public:
 
     void request_start();
     void request_stop();
+    void request_quit();
     void request_test();
 
     const char* state() const { return state_; }
@@ -167,5 +168,6 @@ private:
     const char* last_state_ = "BEREIT";
     bool req_start_ = false;
     bool req_stop_ = false;
+    bool req_quit_ = false;
     bool req_test_ = false;
 };

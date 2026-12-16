@@ -72,7 +72,7 @@ export function StickyHeader() {
                 className="ml-2 hidden sm:inline font-mono text-xs"
                 style={{ color: "var(--ink-muted)" }}
               >
-                VEVOR 800 W · Auslauf-Dichteregelung · v1.1
+                VEVOR 800 W · Auslauf-Dichteregelung · v1.2.0
               </span>
             </div>
           </a>
@@ -241,6 +241,20 @@ export function Frame({
 }) {
   const [expanded, setExpanded] = useState(false);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setExpanded(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [expanded]);
+
   return (
     <>
       <figure
@@ -330,7 +344,7 @@ export function Frame({
             className="flex-1 overflow-auto rounded-xl border p-4"
             style={{ backgroundColor: "var(--bg-diagram)", borderColor: "var(--rule)" }}
           >
-            <div style={{ minWidth: `${Math.max(minWidth, 920)}px` }}>{children}</div>
+            <div style={{ minWidth: `${Math.max(Math.round(minWidth * 1.45), 1240)}px` }}>{children}</div>
           </div>
         </div>
       )}

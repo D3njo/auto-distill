@@ -348,7 +348,31 @@ int main() {
         expect_eq(out.state, STATE_FAULT, "remote stop");
         sim.ctrl.request_stop();
         out = sim.step(50);
+        expect_eq(out.state, STATE_FAULT, "double remote stop stays latched");
+        sim.ctrl.request_quit();
+        out = sim.step(50);
         expect_eq(out.state, STATE_READY, "remote quit");
+    }
+    {
+        Sim sim;
+        sim.ctrl.request_start();
+        auto out = sim.step(50);
+        expect_eq(out.state, STATE_HEAT, "start before disarm");
+        sim.cal.calibrated = false;
+        out = sim.step(50);
+        expect_eq(out.state, STATE_FAULT, "disarm mid-run faults immediately");
+        expect(!out.relay && out.watts == 0 && out.reason == "Kalibrierung", "disarm shuts off relay");
+    }
+    {
+        Sim sim;
+        sim.ctrl.request_test();
+        expect(sim.step(50).watts == 240, "remote test 30%");
+        sim.ctrl.request_test();
+        expect(sim.step(50).watts == 480, "remote test 60%");
+        sim.ctrl.request_test();
+        expect(sim.step(50).watts == 800, "remote test 100%");
+        sim.ctrl.request_test();
+        expect(sim.step(50).watts == 0, "remote test 0%");
     }
     {
         Output out;
