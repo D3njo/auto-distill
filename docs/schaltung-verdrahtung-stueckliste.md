@@ -1,85 +1,53 @@
-# Schaltung, Verdrahtung, Stückliste
+# Schaltung, Verdrahtung, VEVOR-Auslaufmechanik & Stückliste
 
-Annahme: Destille 230 V, 50 Hz, 800 W, Heizstab ohmsch. Steuerboard ist ein ESP32-S3-DevKitC-1 mit Quad-Flash N8. Die Oktal-Variante N16R8 belegt GPIO 35–37 und wird nicht verwendet.
+Ausgelegt für eine **VEVOR 4L / 750–800 W Tischdestille (230 V~, 50 Hz, ohmscher Heizstab)** und ein **ESP32-S3-DevKitC-1 mit Quad-Flash N8** (nicht die Oktal-Variante `N16R8`).
 
-Netz und Kleinspannung liegen im Gehäuse getrennt. Der Schutzleiter wird nicht geschaltet. Die Destille bleibt an einem FI 30 mA. Die Trockengehsicherung der Destille bleibt in Serie zum Heizstab.
+Netz- und Kleinspannungsseite sind im Gehäuse durch eine durchgehende `3,2 mm` PETG-Trennwand getrennt. Der Schutzleiter (`PE`) wird niemals geschaltet. Betrieb ausschließlich an einem Stromkreis mit `30 mA` Fehlerstromschutzschalter (FI/RCD); die originale Übertemperatursicherung im Kesselboden bleibt unverändert aktiv.
 
-## Netz
+## 1. VEVOR Plug-&-Play 230-V-Netzschaltung
 
-```text
-L 230 V ── 5 A träge ──┬── Mean Well IRM-10-5 L
-                       └── Relais NO ──┬── Ausgang Lüfter L
-                                       └── SSR Nulldurchgang ── Ausgang Heizung L
-N ──────────────────────────────────────── N an IRM-10-5 und beiden Ausgängen
-PE ─────────────────────────────────────── PE durchgehend, plus Aluminiumplatte des SSR
-```
-
-Die Sicherung sitzt vor Netzteil, Relais und SSR. Das Netzteil bleibt versorgt, wenn das Relais abfällt. Nur die Phase wird geschaltet. Der Lüfter darf nicht im 2-s-Takt mitlaufen, deshalb zwei Ausgänge. Ohne Lüfter bleibt der zweite Ausgang unbenutzt.
-
-Kein No-Name-SSR mit aufgedruckten 25 A. Marken-SSR, zero-cross, mindestens 10 A, Steuerung 3–32 V, zum Beispiel Crydom D2425. Bei 3,5 A fallen etwa 4 W an. Kühlkörper höchstens 4 K/W, Rippen außen.
-
-Finder 40.61, Spule 5 V: vor dem Einbau messen. Ohne Spulenspannung ist der Schließer offen. Üblich sind 11 gemeinsam, 14 Schließer, 12 Öffner. In die Phase kommt der Schließer.
-
-## Kleinspannung
-
-IRM-10-5 an 5 V des DevKits (Stift 5V) und an GND. Nicht gleichzeitig USB und Netzteil. 3,3 V kommen aus dem Stift 3V3 des DevKits: OLED, HX711, DS18B20, STWD100.
-
-Alle drei BC337 schalten gegen GND. GPIO über 1 kΩ an die Basis, 100 kΩ von der Basis nach GND, Emitter an GND, Last am Kollektor nach 5 V. Der Pulldown ist Pflicht. Die Pinbelegung von BC337 vor dem Löten mit dem Diodentest prüfen, sie ist herstellerabhängig.
-
-Freilaufdiode 1N4007: Ring an +5 V.
-
-GPIO, aufgedruckte Nummern, nicht die Stiftposition:
-
-- GPIO1 SSR, GPIO2 Relais, GPIO12 Summer
-- GPIO4 SCK, GPIO5 DT, HX711 an 3,3 V, RATE an GND
-- GPIO6 DS18B20, 4,7 kΩ nach 3,3 V, dreiadrig
-- GPIO7 WDI des STWD100
-- GPIO8 SDA, GPIO9 SCL, OLED an 3,3 V, Adresse 0x3C
-- GPIO10 Start, GPIO11 Stop, jeweils gegen GND, interner Pull-up
-- GPIO13 Sense der Watchdog-Brücke, interner Pull-up, low heißt scharf
-
-Strap-Pins 0, 3, 45 und 46 bleiben frei.
-
-### Watchdog STWD100NYWY3F
-
-Aufdruck WNY. Andere Suffixe haben Millisekunden und setzen das Board dauernd zurück.
+Bei der VEVOR-Destille besitzt das Kessel-Unterteil eine Kaltgerätebuchse (Heizstab), während die obere Kühlhaube über ein separates Steckkabel versorgt wird. Mit zwei getrennten Ausgängen am Steuergehäuse muss die VEVOR-Haube **nicht** geöffnet werden:
 
 ```text
-        +-----+
- WDO  1 |     | 5  VCC  3,3 V
- GND  2 |     | 4  WDI  GPIO7
- EN   3 |     |
-        +-----+
-
-3,3 V ── 10 kΩ ── EN ── GPIO13
-                 └── Brücke nach GND = Überwachung ein
-
-WDO ── 10 kΩ nach 3,3 V
-WDO ── 4,7 kΩ ── Stift RST des DevKits
+L 230 V~ ── F1 (5 A träge) ──┬── Mean Well IRM-10-5 (AC/L)
+                             ├── Ausgang 2: Kopflüfter Dauer-230V (läuft immer durch!)
+                             └── Finder 40.61 (11 → 14 NO) ── Crydom Zero-Cross-SSR (1 → 2) ── Ausgang 1: Heizkessel (C13)
+N ─────────────────────────────── WAGO 221 Sammelpunkt an IRM-10-5 (AC/N) und beiden Ausgängen
+PE ────────────────────────────── WAGO 221 Sternpunkt an beide Ausgänge + äußere 60×40×4 mm Alu-Kühlplatte (< 0,3 Ω!)
 ```
 
-WDO ist nur etwa 140 bis 280 ms low. Der Impuls setzt den ESP über RST neu. Danach sind die Ausgänge aus und das Programm steht in BEREIT. WDO nicht an die Relaisbasis hängen. Brücke offen lässt sich flashen, ohne dass der Baustein alle 1,6 s zurücksetzt, und die Heizung bleibt gesperrt.
+- **Kein Phasenanschnitt, kein No-Name-SSR**: Zwingend ein Marken-Nullspannungs-SSR (`Zero-Cross`, `≥ 10 A`, `3–32 V DC`, z. B. `Crydom D2425` oder `Sensata CL240D10`) auf geerdeter Außen-Aluplatte verwenden.
+- **Finder 40.61.9.005 (5-V-Spule, 16 A)**: Schaltet die Phase `L` vor dem SSR mechanisch frei und fällt bei `≤ 15,0 % vol`, `STOP`, Sensorfehler oder Watchdog-Reset sofort ab.
 
-## Destille
+## 2. Kleinspannung, BC337-Treiber & STWD100-Watchdog
 
-Heizstab kalt etwa 60 bis 70 Ω, hinter der Thermosicherung mit Silikonleitung 2× 1,5 mm² an den Heizungs-Ausgang. Lüfter an den anderen Ausgang. PVC nur fern der heißen Haube.
+- `Mean Well IRM-10-5` speist `+5 V` (DevKit Pin `5V`, Relaisspule `A1`, SSR `3+`, Aktivsummer `+`) und `GND`. **Niemals USB und 230-V-Netz gleichzeitig anstecken!**
+- Die `3,3 V`-Schiene aus dem DevKit (`3V3`) versorgt `HX711`, `DS18B20`, `SSD1306 OLED` und `STWD100NYWY3F`.
+- **Drei identische NPN-Schaltstufen (`BC337-40`, flache Seite vorn: `1=C, 2=B, 3=E`)**:
+  - `GPIO1` (SSR), `GPIO2` (Relais), `GPIO12` (Summer) → jeweils über `1 kΩ` an Basis `B` + `100 kΩ` Pulldown von `B` nach `GND`, Emitter `E` an `GND`.
+  - Parallel zur Relaisspule (`A1 = +5 V`, `A2 = Q2-C`): Freilaufdiode `1N4007` mit **Kathodenring an `+5 V`**.
+- **Hardware-Watchdog `STWD100NYWY3F` (`SOT-23-5`, Gehäusecode `WNY`, `tWD = 1,6 s`, Open-Drain `/WDO`)**:
+  - `Pin 5 (VCC)` = `3,3 V` (+ `100 nF` Keramik dicht am IC nach `Pin 2 = GND`).
+  - `Pin 4 (WDI)` = `GPIO7` (Firmware toggelt alle `200 ms`).
+  - `Pin 1 (/WDO)` = `10 kΩ` Pull-up nach `3,3 V` + `4,7 kΩ` Serienwiderstand an `DevKit RST`.
+  - `Pin 3 (/EN)` = `10 kΩ` Pull-up nach `3,3 V` + Verbindung an `GPIO13` + 2-polige Steckbrücke `JP1` nach `GND` (`JP1 geschlossen` = Watchdog scharf & Heizen freigegeben; `JP1 offen` = ruhiges USB-Flashen, Heizen in Software gesperrt).
+- **Gesperrte Strap-Pins**: `GPIO 0, 3, 45, 46` bleiben komplett unbeschaltet.
 
-## Becher
+## 3. GX12-5P Sensorverbindung & VEVOR-Auslaufhalterung
 
-Silikonschlauch, platinvernetzt, vom Hahn auf den Boden eines 250-ml-Bechers. Überlauf auf fester Höhe. Senkkörper etwa 50 ml und unter 80 g, also ein Hohlkörper. Edelstahldraht 0,3 mm frei durch den Sensorkopf. Wägezelle trocken unter dem Dach. Fühler in einer geschlossenen Hülse. Schirm der Leitung nur an GND des ESP, nicht an PE.
+- **Vorbereitung am VEVOR-Auslauf**: Aktivkohle-Beutel aus dem Edelstahl-Auslaufblock entfernen. Zuerst `vevor_passtest.stl` drucken und am Edelstahlblock (`36,4 mm` Nennbreite) prüfen.
+- **Klemmung & Messung**: `vevor_auslauf_halterung.stl` mit zwei `2 mm` `TPU`-Polstern (`vevor_tpu_polster.stl`) und `M3`-Schrauben auf den Edelstahlblock schieben. Die 100-g-Wägezelle sitzt trocken unter dem Tropfdach; der `0,3 mm`-Edelstahldraht führt mittig und berührungsfrei durch das `Ø 5,5 mm`-Loch von `becherdeckel.stl` zum ~50-ml-Glassenkkörper (`< 80 g`) im 100-ml-Borosilikat-Becherglas (`vevor_ueberlauf_korb.stl`).
+- **HX711 an 3,3 V + Schirmung**: Kurze Wägezellen-Litzen (`Rot E+, Schwarz E-, Grün A+, Weiß A-`) an `HX711` (`VCC = 3,3 V`, `RATE = GND`). Über den 5-poligen `GX12`-Stecker und geschirmtes `LiYCY`-Kabel laufen `1: +3,3 V`, `2: GND`, `3: DT → GPIO5`, `4: SCK ← GPIO4`, `5: DS18B20 DQ ↔ GPIO6` (`4,7 kΩ` Pull-up nach `3,3 V` im Gehäuse). **Kabelschirm nur einseitig im Steuergehäuse auf `ESP-GND` auflegen!**
 
-Medienberührend nur Glas, Edelstahl, PTFE oder platinvernetzter Silikon. Kein PLA, kein Aluminium, kein Messing im Destillat.
+## 4. Übersicht aller 3D-Druckteile (`gehaeuse/stl/`)
 
-## Gehäuse
-
-STL in `gehaeuse/stl/`, Quelle `gehaeuse/destille.scad`. PETG, vier Wände, 0,2 mm. Dichtung TPU.
-
-- Wanne 200 × 140 × 80 mm, Wand 3 mm. Netz links, Logik rechts, Rippe bei 70 mm mit einer Durchführung für die zwei Steuerleitungen.
-- Kurze linke Stirnseite: PG11 und zwei PG9. Front der Netzkammer: Fenster 60 × 40 mm für die Aluminiumplatte, Kühlkörper außen, Platte an PE. Die Logikkammer hat keine Schlitze.
-- Deckel mit Nut, OLED-Fenster 30 × 18 mm, zwei Bohrungen 12,2 mm. Polycarbonat 2 mm von innen einkleben.
-- Sensorkopf und Becherdeckel getrennt. Der Kopf ist spritzgeschützt, nicht zum Untertauchen.
-- Kupfertape innen auf dem Deckel über der Logik, eine Stelle an GND.
-
-## Stückliste
-
-Die interaktive Liste mit Haken steht in der Bauanleitung (`anleitung`, `npm start`). Gegenüber einem Pico-Aufbau zusätzlich: DevKitC-1 N8, drei PG-Verschraubungen, Aluminiumplatte, Silikonfolie, Polycarbonatfenster, zwei wasserdichte 12-mm-Taster, vier M4-Einsätze, TPU-Dichtung, PETG, Kupfertape. Grober Aufpreis 25 bis 40 Euro, gesamt etwa 170 bis 210 Euro.
+| Datei | Material | Maße | Zweck |
+|---|---|---|---|
+| `vevor_passtest.stl` | PETG / PLA | `60 × 56 × 4 mm` | 5-Minuten-Prüflehre für VEVOR-Edelstahlblock, Röhrchen & 12-mm-Taster |
+| `vevor_auslauf_halterung.stl` | PETG | `98 × 54 × 58 mm` | U-Klemmschelle mit Wägezellen-Ausleger, Tropfdach & `Ø 6 mm` Fühlerhülse |
+| `vevor_tpu_polster.stl` (2×) | TPU 95A | `40 × 26 × 2 mm` | Vibrationsdämpfung & Kratzschutz am gebürsteten Edelstahl-Auslauf |
+| `vevor_ueberlauf_korb.stl` | PETG | `100 × 70 × 64 mm` | Höhenverstellbarer Korb für 100-ml-Borosilikat-Becherglas (hohe Form) |
+| `becherdeckel.stl` | PETG / PP | `82 × 57 × 15 mm` | Seitlicher Tropf-Auffangtrichter mit 8-mm-Silikonschlauch-Tülle zum Becherboden |
+| `wanne.stl` | PETG | `210 × 146 × 82 mm` | Abgerundetes Zweikammer-Steuergehäuse (`R = 8 mm`) mit DevKit-/HX711-Wiege |
+| `deckel.stl` | PETG | `210 × 146 × 7,2 mm` | Gehäusedeckel mit Dichtfeder, OLED-Scheibentasche & `START`/`STOP`-Prägung |
+| `dichtung.stl` | TPU 95A | `203,9 × 139,9 × 2,2 mm` | Umlaufende Deckeldichtung (100 % Infill) |
