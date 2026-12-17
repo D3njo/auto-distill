@@ -2,7 +2,7 @@ package de.destille.auslauf.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
@@ -11,32 +11,40 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 object BeerBotColors {
-    val BgCanvas = Color(0xFF0B0E13)
-    val BrickSurface = Color(0xFF141922)
-    val BrickElevated = Color(0xFF1C2330)
-    val BrickBorder = Color(0xFF253042)
-    val BrickBorderSubtle = Color(0xFF1D2634)
+    val BgCanvas = Color(0xFFF4F6F8)
+    val BrickSurface = Color(0xFFFFFFFF)
+    val BrickElevated = Color(0xFFF4F6F8)
+    val BrickBorder = Color(0xFFE6E8EC)
+    val BrickBorderSubtle = Color(0xFFE6E8EC)
 
-    val CopperAmber = Color(0xFFE59A3C)
-    val CopperSoft = Color(0xFF2D2012)
-    val EmeraldRun = Color(0xFF22C55E)
-    val EmeraldSoft = Color(0xFF102A1E)
-    val CoolCyan = Color(0xFF38BDF8)
-    val CyanSoft = Color(0xFF102536)
-    val CoralFault = Color(0xFFEF4444)
-    val CoralSoft = Color(0xFF2E1418)
-    val WarnGold = Color(0xFFF59E0B)
+    val ActionBlue = Color(0xFF2F80ED)
+    val ActionBlueSoft = Color(0xFFE8F2FC)
+    val BrandOrange = Color(0xFFF5A623)
+    val BrandOrangeSoft = Color(0xFFFFF6E8)
+    val OnAction = Color(0xFFFFFFFF)
 
-    val TextPrimary = Color(0xFFF1F5F9)
-    val TextSecondary = Color(0xFF94A3B8)
-    val TextDim = Color(0xFF64748B)
+    // Aktionen und Auswahl. Diagramm-%-vol nutzt BrandOrange.
+    val CopperAmber = ActionBlue
+    val CopperSoft = ActionBlueSoft
+
+    val EmeraldRun = Color(0xFF2EAD67)
+    val EmeraldSoft = Color(0xFFE7F6EE)
+    val CoolCyan = Color(0xFF2F80ED)
+    val CyanSoft = Color(0xFFE8F2FC)
+    val CoralFault = Color(0xFFE24B4B)
+    val CoralSoft = Color(0xFFFDECEC)
+    val WarnGold = Color(0xFFC47D09)
+
+    val TextPrimary = Color(0xFF1B2430)
+    val TextSecondary = Color(0xFF5C6B7A)
+    val TextDim = Color(0xFF8A97A6)
 }
 
-private val BeerBotColorScheme = darkColorScheme(
-    primary = BeerBotColors.CopperAmber,
-    onPrimary = Color(0xFF161008),
+private val BeerBotColorScheme = lightColorScheme(
+    primary = BeerBotColors.ActionBlue,
+    onPrimary = BeerBotColors.OnAction,
     secondary = BeerBotColors.EmeraldRun,
-    tertiary = BeerBotColors.CoolCyan,
+    tertiary = BeerBotColors.BrandOrange,
     background = BeerBotColors.BgCanvas,
     surface = BeerBotColors.BrickSurface,
     surfaceVariant = BeerBotColors.BrickElevated,
@@ -65,7 +73,7 @@ private val TabularTypography = Typography(
         fontFeatureSettings = "tnum",
     ),
     labelSmall = TextStyle(
-        fontFamily = FontFamily.Monospace,
+        fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         fontFeatureSettings = "tnum",

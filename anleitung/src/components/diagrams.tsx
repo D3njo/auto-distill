@@ -179,18 +179,18 @@ export function VevorSystemDiagram() {
         • Hardware-Watchdog STWD100NYWY3F (1,6 s)
       </text>
       <text x="678" y="296" fontSize="10" fill="#334155">
-        • 800 W → 480 W → 360 W → 240 W → AUS ≤ 15,0 %
+        • 800 W → 280 W → 400 W → 480 W → AUS ≤ 15,0 %
       </text>
       <text x="678" y="314" fontSize="9.6" fontFamily="monospace" fontWeight="700" fill="#1e6b45">
         GX12-5P Buchse (Schirm einseitig!)
       </text>
 
       {/* BeerBot Android App unten */}
-      <rect x="664" y="350" width="264" height="58" rx="9" fill="#141922" stroke="#e59a3c" strokeWidth="1.8" />
-      <text x="796" y="373" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#f8fafc">
-        Android App (BeerBot-Brick Cockpit)
+      <rect x="664" y="350" width="264" height="58" rx="9" fill="#ffffff" stroke="#E6E8EC" strokeWidth="1.8" />
+      <text x="796" y="373" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#1B2430">
+        Android App (BierBot-Brick Cockpit)
       </text>
-      <text x="796" y="392" textAnchor="middle" fontSize="9.4" fontFamily="monospace" fill="#e59a3c">
+      <text x="796" y="392" textAnchor="middle" fontSize="9.4" fontFamily="monospace" fill="#2F80ED">
         BLE + WLAN (192.168.4.1) parallel
       </text>
 

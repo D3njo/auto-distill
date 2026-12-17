@@ -24,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -59,11 +58,10 @@ fun HistoryScreen(vm: DestilleViewModel) {
             ) {
                 Column {
                     Text(
-                        "DESTILLATIONS-KURVE",
+                        "Destillationskurve",
                         color = BeerBotColors.TextPrimary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         "Finger ziehen zum exakten Ablesen einzelner Messpunkte",
@@ -98,10 +96,9 @@ fun HistoryScreen(vm: DestilleViewModel) {
                         ) {
                             Text(
                                 label,
-                                color = if (active) BeerBotColors.BgCanvas else BeerBotColors.TextPrimary,
+                                color = if (active) BeerBotColors.OnAction else BeerBotColors.TextPrimary,
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace,
                             )
                         }
                     }
@@ -112,7 +109,6 @@ fun HistoryScreen(vm: DestilleViewModel) {
                         "Leeren",
                         color = BeerBotColors.TextSecondary,
                         fontSize = 11.sp,
-                        fontFamily = FontFamily.Monospace,
                         modifier = Modifier
                             .clip(RoundedCornerShape(6.dp))
                             .clickable { vm.clearHistory() }
@@ -131,28 +127,28 @@ fun HistoryScreen(vm: DestilleViewModel) {
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             BeerBotBrick(modifier = Modifier.weight(1f), padding = 13.dp) {
-                Text("SPITZE", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                Text("Spitze", color = BeerBotColors.TextDim, fontSize = 10.sp)
                 Text(
                     peakAbv?.let { "%.1f %%".format(it) } ?: "—",
-                    color = BeerBotColors.CopperAmber,
+                    color = BeerBotColors.BrandOrange,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
             BeerBotBrick(modifier = Modifier.weight(1f), padding = 13.dp) {
-                Text("MINIMUM", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                Text("Minimum", color = BeerBotColors.TextDim, fontSize = 10.sp)
                 Text(
                     minAbv?.let { "%.1f %%".format(it) } ?: "—",
-                    color = BeerBotColors.CoolCyan,
+                    color = BeerBotColors.TextPrimary,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
             BeerBotBrick(modifier = Modifier.weight(1f), padding = 13.dp) {
-                Text("Ø LEISTUNG", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                Text("Ø Leistung", color = BeerBotColors.TextDim, fontSize = 10.sp)
                 Text(
                     "$avgWatts W",
-                    color = BeerBotColors.EmeraldRun,
+                    color = BeerBotColors.ActionBlue,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -162,19 +158,18 @@ fun HistoryScreen(vm: DestilleViewModel) {
         // Leistungsstufen-Referenzkachel
         BeerBotBrick {
             Text(
-                "AUTOMATISCHE LEISTUNGSKURVE (VEVOR 800 W)",
+                "Automatische Leistungskurve",
                 color = BeerBotColors.TextSecondary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Spacer(Modifier.height(8.dp))
             listOf(
-                "Aufheizen (bis Becher voll & Temp stabil)" to "800 W (100 %)",
-                "Mittellauf > 50,0 % vol" to "480 W (60 %)",
-                "Übergang 30,0 – 50,0 % vol" to "360 W (45 %)",
-                "Feinlauf 15,1 – 29,9 % vol" to "240 W (30 %)",
-                "Abschaltschwelle ≤ 15,0 % vol (30s Median)" to "0 W + Relais AUS",
+                "Aufheizen (bis Becher voll und Temperatur stabil)" to "800 W",
+                "Über 55 % vol" to "280 W (Soll ~300 W)",
+                "25–55 % vol" to "400 W (Soll ~380 W)",
+                "15–25 % vol" to "480 W (Soll ~500 W)",
+                "Abschaltschwelle ≤ 15,0 % vol (30 s Median)" to "0 W + Relais aus",
             ).forEach { (stage, power) ->
                 Row(
                     modifier = Modifier
@@ -188,7 +183,6 @@ fun HistoryScreen(vm: DestilleViewModel) {
                         color = if (power.startsWith("0 W")) BeerBotColors.CoralFault else BeerBotColors.TextPrimary,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
             }

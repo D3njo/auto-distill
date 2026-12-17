@@ -1,8 +1,19 @@
-# Auto-Distill · Auslauf- & Leistungsregelung für VEVOR 800-W-Destillen (v1.2.0)
+# Auto-Distill · Auslauf- & Leistungsregelung für VEVOR 800-W-Destillen (v1.3.0)
 
 Eigenständiges Steuergerät mit **ESP32-S3-DevKitC-1 N8**, **BeerBot-Brick Android-App**, **interaktiver Next.js-Bauanleitung** und **passgenauer 3D-Druck-Sensorhalterung für den Edelstahl-Auslauf der VEVOR 4L Destille**. Die RingPulse-App in diesem Repository bleibt vollständig unberührt.
 
 Der Regler misst den Alkoholgehalt **außerhalb des Kessels direkt am Auslaufhahn**: Ein hängender 100-ml-Borosilikat-Überlaufbecher („Mini-Papagei“) mit ~50-ml-Glassenkkörper, trockener 100-g-Wägezelle (`HX711` an `3,3 V`) und `DS18B20`-Edelstahlfühler erfasst laufend die temperaturkompensierte Dichte des Destillats. Daraus regelt ein **Nullspannungs-SSR (Zero-Cross)** hinter einem galvanischen **Finder-40.61-Sicherheitsrelais** den 800-W-Heizstab in 2-Sekunden-Vollwellenpaketen — und schaltet bei **≤ 15,0 % vol** verriegelt ab.
+
+## Wichtige Neuerungen in v1.3.0
+
+1. **Steigende Laufkurve** (`firmware/src/control.cpp`)
+   - Aufheizen bleibt 800 W, bis der Becher voll und die Temperatur stabil ist.
+   - Danach steigt die Leistung mit fallendem Auslaufgehalt: über 55 % vol **280 W** (Soll ~300 W), 25–55 % **400 W** (Soll ~380 W), 15–25 % **480 W** (Soll ~500 W). Ohne gültigen Messwert bleibt die sanfte erste Stufe.
+   - Abschaltung bei ≤ 15,0 % vol, Slew und die Teststufen 30/60/100 % sind unverändert. Das SSR kann nur 40-W-Pakete; 280/400/480 W sind die nächsten Stufen zu 140/160/180 V an einem 800-W-Stab.
+   - `firmware/dist/destille-flash.bin` ist noch das Image von v1.2.0 mit der fallenden Kurve. PlatformIO liegt in dieser Umgebung nicht, das Binary muss lokal neu gebaut und geflasht werden, bevor der Regler die neue Kurve fährt.
+2. **Helles BierBot-Brick-Cockpit** (`android/`, v1.3.0)
+   - Weiße Karten auf hellgrauem Grund, blaue Aktionen, orange Marke. Kein dunkles Kupfer-Theme mehr.
+   - Signiertes APK: [Destille-release.apk auf GitHub v1.3.0](https://github.com/D3njo/auto-distill/releases/tag/v1.3.0). Eine schon installierte v1.2.0-App muss vorher deinstalliert werden, der alte Signierschlüssel liegt hier nicht vor.
 
 ## Wichtige Neuerungen & Fehlerbehebungen in v1.2.0
 

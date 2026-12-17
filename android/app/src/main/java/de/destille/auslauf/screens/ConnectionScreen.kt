@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -54,10 +53,9 @@ fun ConnectionScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "AKTIVE VERBINDUNG",
+                        "Aktive Verbindung",
                         color = BeerBotColors.TextDim,
                         fontSize = 10.sp,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         vm.linkLabel,
@@ -81,11 +79,10 @@ fun ConnectionScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "1 · BLUETOOTH LOW ENERGY (DIREKT)",
+                        "1 · Bluetooth Low Energy",
                         color = BeerBotColors.CopperAmber,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         "Koppelt ohne WLAN-Wechsel direkt mit ESP32-S3 'Destille'",
@@ -137,14 +134,12 @@ fun ConnectionScreen(
                                 cand.address,
                                 color = BeerBotColors.TextDim,
                                 fontSize = 10.sp,
-                                fontFamily = FontFamily.Monospace,
                             )
                         }
                         Text(
                             "${cand.rssi} dBm · Verbinden →",
                             color = if (cand.isDestille) BeerBotColors.EmeraldRun else BeerBotColors.CopperAmber,
                             fontSize = 11.sp,
-                            fontFamily = FontFamily.Monospace,
                         )
                     }
                 }
@@ -154,11 +149,10 @@ fun ConnectionScreen(
         // 2. WLAN WebSocket (Access Point 192.168.4.1 oder Heimnetz destille.local)
         BeerBotBrick {
             Text(
-                "2 · WLAN WEBSOCKET (PORT 81)",
+                "2 · WLAN WebSocket (Port 81)",
                 color = BeerBotColors.CoolCyan,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -199,11 +193,10 @@ fun ConnectionScreen(
         // 3. Heim-WLAN auf dem ESP32-S3 hinterlegen
         BeerBotBrick {
             Text(
-                "3 · HEIM-WLAN IM REGLER SPEICHERN",
+                "3 · Heim-WLAN im Regler speichern",
                 color = BeerBotColors.TextSecondary,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Spacer(Modifier.height(4.dp))
             Text(
@@ -247,14 +240,13 @@ fun ConnectionScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        "VEVOR 800 W DEMO-SIMULATOR",
+                        "VEVOR 800 W Demo",
                         color = BeerBotColors.CopperAmber,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
-                        "Simuliert Aufheizen, Leistungsstufen (480/360/240 W) und die automatische 15,0-%-Abschaltung ohne angeschlossene Hardware.",
+                        "Simuliert Aufheizen, steigende Leistungsstufen (280/400/480 W) und die automatische 15,0-%-Abschaltung ohne angeschlossene Hardware.",
                         color = BeerBotColors.TextSecondary,
                         fontSize = 12.sp,
                     )
@@ -290,7 +282,6 @@ private fun ConnectButton(
             color = accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
         )
     }
 }

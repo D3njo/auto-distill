@@ -124,13 +124,14 @@ int main() {
         expect(!is_liquid(cal, true, cal.air_raw), "air not liquid");
         expect(is_liquid(cal, true, raw_for_density(cal, 0.9982f)), "water is liquid");
     }
-    expect(target_duty(50.1f) == 0.60f, "band 50.1");
-    expect(target_duty(50.0f) == 0.45f, "band 50");
-    expect(target_duty(30.0f) == 0.45f, "band 30");
-    expect(target_duty(29.9f) == 0.30f, "band 29.9");
+    expect(target_duty(55.1f) == 0.35f, "band 55.1");
+    expect(target_duty(55.0f) == 0.50f, "band 55");
+    expect(target_duty(25.0f) == 0.50f, "band 25");
+    expect(target_duty(24.9f) == 0.60f, "band 24.9");
     expect(watts_from_duty(1) == 800, "w100");
     expect(watts_from_duty(0.60f) == 480, "w60");
-    expect(watts_from_duty(0.45f) == 360, "w45");
+    expect(watts_from_duty(0.50f) == 400, "w50");
+    expect(watts_from_duty(0.35f) == 280, "w35");
     expect(watts_from_duty(0.30f) == 240, "w30");
     expect(burst_on(599, 0.30f) && !burst_on(600, 0.30f), "burst");
     expect(!heat_allowed(Calibration{}), "unarmed");
@@ -221,7 +222,7 @@ int main() {
         for (int i = 0; i < 6; ++i) {
             out = sim.step(10000);
         }
-        expect(out.watts == 480 && out.relay, "slew floor 60%");
+        expect(out.watts == 280 && out.relay, "slew floor 280W");
     }
     {
         Sim sim;

@@ -33,7 +33,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -71,8 +70,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(BeerBotColors.BgCanvas.toArgb()),
-            navigationBarStyle = SystemBarStyle.dark(BeerBotColors.BrickSurface.toArgb()),
+            statusBarStyle = SystemBarStyle.light(
+                BeerBotColors.BgCanvas.toArgb(),
+                BeerBotColors.TextPrimary.toArgb(),
+            ),
+            navigationBarStyle = SystemBarStyle.light(
+                BeerBotColors.BrickSurface.toArgb(),
+                BeerBotColors.TextPrimary.toArgb(),
+            ),
         )
         requestBlePermissions(autoScan = false)
 
@@ -154,20 +159,19 @@ private fun BeerBotAppShell(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(if (selected) BeerBotColors.CopperSoft else BeerBotColors.BrickSurface)
+                        .background(if (selected) BeerBotColors.ActionBlueSoft else BeerBotColors.BrickSurface)
                         .clickable { activeTab = tab }
                         .padding(vertical = 7.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
                         tab.glyph,
-                        color = if (selected) BeerBotColors.CopperAmber else BeerBotColors.TextDim,
+                        color = if (selected) BeerBotColors.ActionBlue else BeerBotColors.TextDim,
                         fontSize = 15.sp,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         tab.label,
-                        color = if (selected) BeerBotColors.CopperAmber else BeerBotColors.TextSecondary,
+                        color = if (selected) BeerBotColors.ActionBlue else BeerBotColors.TextSecondary,
                         fontSize = 11.sp,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     )

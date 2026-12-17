@@ -86,14 +86,18 @@ bool burst_on(uint32_t elapsed_ms, float duty) {
     return (elapsed_ms % WINDOW_MS) < static_cast<uint32_t>(steps * SLOT_MS);
 }
 
+// Laufkurve steigt, wenn der Auslauf alkoholärmer wird. Ein 800-W-Stab an 230 V
+// liefert bei 140 / 160 / 180 V etwa 300 / 380 / 500 W (P ~ U²). Das
+// Nullspannungs-SSR taktet in 40-W-Paketen, deshalb 280 / 400 / 480 W.
+// Hoher Gehalt: langsam abnehmen. Nachlauf: mehr Dampf, der Kühler setzt die Grenze.
 float target_duty(float abv) {
-    if (abv > 50.0f) {
-        return 0.60f;
+    if (abv > 55.0f) {
+        return 0.35f;
     }
-    if (abv >= 30.0f) {
-        return 0.45f;
+    if (abv >= 25.0f) {
+        return 0.50f;
     }
-    return 0.30f;
+    return 0.60f;
 }
 
 std::vector<std::string> structure_problems(const Calibration& cal) {
@@ -735,7 +739,7 @@ float Controller::target(bool has_temp, float temp_c, bool has_raw, float raw) {
         bool has_abv = false;
         measure(*cal_, has_raw, raw, has_temp, temp_c, &rho, &has_rho, &abv, &has_abv);
         if (!has_abv) {
-            return 0.30f;
+            return 0.35f;
         }
         return target_duty(abv);
     }

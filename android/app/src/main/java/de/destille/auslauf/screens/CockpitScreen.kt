@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -82,10 +81,9 @@ fun CockpitScreen(
                     ) {
                         Text(
                             "Demo starten",
-                            color = BeerBotColors.BgCanvas,
+                            color = BeerBotColors.OnAction,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            fontFamily = FontFamily.Monospace,
                         )
                     }
                     Box(
@@ -102,7 +100,6 @@ fun CockpitScreen(
                             "BLE / WLAN koppeln",
                             color = BeerBotColors.TextPrimary,
                             fontSize = 11.sp,
-                            fontFamily = FontFamily.Monospace,
                         )
                     }
                 }
@@ -119,15 +116,14 @@ fun CockpitScreen(
         ) {
             BeerBotBrick(modifier = Modifier.weight(1f), padding = 13.dp) {
                 Text(
-                    "HEIZLEISTUNG",
+                    "Heizleistung",
                     color = BeerBotColors.TextDim,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "${tele.watts} W",
-                    color = if (tele.watts > 0) BeerBotColors.EmeraldRun else BeerBotColors.TextPrimary,
+                    color = if (tele.watts > 0) BeerBotColors.ActionBlue else BeerBotColors.TextPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )
@@ -143,7 +139,7 @@ fun CockpitScreen(
                         modifier = Modifier
                             .fillMaxWidth(dutyRatio)
                             .height(6.dp)
-                            .background(BeerBotColors.EmeraldRun),
+                            .background(BeerBotColors.ActionBlue),
                     )
                 }
                 Spacer(Modifier.height(4.dp))
@@ -151,22 +147,20 @@ fun CockpitScreen(
                     "2s SSR: ${(dutyRatio * 100).toInt()} %",
                     color = BeerBotColors.TextSecondary,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
 
             BeerBotBrick(modifier = Modifier.weight(1f), padding = 13.dp) {
                 Text(
-                    "AUSLAUF-TEMP",
+                    "Auslauf",
                     color = BeerBotColors.TextDim,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Spacer(Modifier.height(4.dp))
                 val tempHot = (tele.temp ?: 0f) >= 65f
                 Text(
                     tele.temp?.let { "%.1f °C".format(it) } ?: "— °C",
-                    color = if (tempHot) BeerBotColors.CoralFault else BeerBotColors.CoolCyan,
+                    color = if (tempHot) BeerBotColors.CoralFault else BeerBotColors.TextPrimary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )
@@ -175,13 +169,11 @@ fun CockpitScreen(
                     if (tempHot) "WARNUNG >65 °C!" else "Wächter < 85 °C OK",
                     color = if (tempHot) BeerBotColors.CoralFault else BeerBotColors.TextSecondary,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Text(
                     "Lüfter: Dauer-230V",
                     color = BeerBotColors.TextDim,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -193,32 +185,29 @@ fun CockpitScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column {
-                    Text("KENNLINIE", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Kennlinie", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
-                        if (vm.calibration.calibrated) "SCHARF (${vm.calibration.points.size} Pkt)" else "GESPERRT",
+                        if (vm.calibration.calibrated) "Scharf (${vm.calibration.points.size} Pkt)" else "Gesperrt",
                         color = if (vm.calibration.calibrated) BeerBotColors.EmeraldRun else BeerBotColors.WarnGold,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("WÄGEZELLE (HX711)", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Wägezelle", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
                         tele.raw?.toString() ?: "—",
                         color = BeerBotColors.TextPrimary,
                         fontSize = 12.sp,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("WATCHDOG", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Watchdog", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
                         "STWD100 · 1,6 s",
                         color = BeerBotColors.EmeraldRun,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
             }
@@ -235,17 +224,15 @@ fun CockpitScreen(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "LIVE-VERLAUF",
+                    "Live-Verlauf",
                     color = BeerBotColors.TextSecondary,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Text(
-                    "Großansicht & Fadenkreuz →",
-                    color = BeerBotColors.CopperAmber,
+                    "Großansicht",
+                    color = BeerBotColors.ActionBlue,
                     fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
             Spacer(Modifier.height(8.dp))

@@ -27,7 +27,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -61,11 +60,10 @@ fun CalibrationScreen(vm: DestilleViewModel) {
             ) {
                 Column {
                     Text(
-                        "KALIBRIER-ASSISTENT",
+                        "Kalibrier-Assistent",
                         color = BeerBotColors.TextPrimary,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         if (cal.calibrated) "Kennlinie vollständig & scharfgeschaltet" else "Geführte 4-Schritt-Einmessung am Auslaufbecher",
@@ -83,37 +81,34 @@ fun CalibrationScreen(vm: DestilleViewModel) {
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Column {
-                    Text("ROHWERT HX711", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Rohwert", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
                         tele.raw?.toString() ?: "—",
                         color = BeerBotColors.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
                 Column {
-                    Text("STABILITÄT", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Stabilität", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
                         when {
                             jitter == null -> "Warte …"
-                            isStable -> "RUHIG (±$jitter)"
-                            else -> "SCHWANKT (±$jitter)"
+                            isStable -> "Ruhig (±$jitter)"
+                            else -> "Schwankt (±$jitter)"
                         },
                         color = if (isStable) BeerBotColors.EmeraldRun else BeerBotColors.WarnGold,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
                 Column(horizontalAlignment = Alignment.End) {
-                    Text("BECHER-TEMP", color = BeerBotColors.TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text("Becher", color = BeerBotColors.TextDim, fontSize = 10.sp)
                     Text(
                         tele.temp?.let { "%.1f °C".format(it) } ?: "—",
-                        color = BeerBotColors.CoolCyan,
+                        color = BeerBotColors.TextPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
             }
@@ -131,7 +126,6 @@ fun CalibrationScreen(vm: DestilleViewModel) {
                         "Regler: ${cal.lastAck}",
                         color = BeerBotColors.CopperAmber,
                         fontSize = 11.sp,
-                        fontFamily = FontFamily.Monospace,
                     )
                 }
             }
@@ -140,11 +134,10 @@ fun CalibrationScreen(vm: DestilleViewModel) {
         // Schritt 1 & 2: Luftwert & Wasserwert
         BeerBotBrick {
             Text(
-                "SCHRITT 1 & 2 · LUFT- UND WASSER-REFERENZ",
+                "Schritt 1 und 2 · Luft und Wasser",
                 color = BeerBotColors.CopperAmber,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Spacer(Modifier.height(6.dp))
             Text(
@@ -182,11 +175,10 @@ fun CalibrationScreen(vm: DestilleViewModel) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "SCHRITT 3 · STÜTZSTELLEN (INKL. 15,0 % PRÜFPUNKT)",
+                    "Schritt 3 · Stützstellen",
                     color = BeerBotColors.CopperAmber,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
                     modifier = Modifier.weight(1f),
                 )
                 if (cal.points.isNotEmpty()) {
@@ -253,10 +245,10 @@ fun CalibrationScreen(vm: DestilleViewModel) {
                         val x = ((p.density - minD) / (maxD - minD)).coerceIn(0f, 1f) * size.width
                         val y = size.height - (p.abv.coerceIn(0f, 70f) / 70f) * size.height
                         if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
-                        drawCircle(BeerBotColors.CopperAmber, radius = 4.dp.toPx(), center = Offset(x, y))
+                        drawCircle(BeerBotColors.BrandOrange, radius = 4.dp.toPx(), center = Offset(x, y))
                     }
                     if (cal.points.size >= 2) {
-                        drawPath(path, BeerBotColors.CopperAmber, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
+                        drawPath(path, BeerBotColors.BrandOrange, style = Stroke(width = 2.dp.toPx(), cap = StrokeCap.Round))
                     }
                 }
 
@@ -266,8 +258,8 @@ fun CalibrationScreen(vm: DestilleViewModel) {
                         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Text("%.4f g/cm³".format(pt.density), color = BeerBotColors.TextSecondary, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
-                        Text("→  %.1f %% vol".format(pt.abv), color = BeerBotColors.TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                        Text("%.4f g/cm³".format(pt.density), color = BeerBotColors.TextSecondary, fontSize = 11.sp)
+                        Text("→  %.1f %% vol".format(pt.abv), color = BeerBotColors.TextPrimary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -276,11 +268,10 @@ fun CalibrationScreen(vm: DestilleViewModel) {
         // Schritt 4: Prüfen, 2s-Relais-Selbsttest & Scharfschalten
         BeerBotBrick {
             Text(
-                "SCHRITT 4 · PRÜFUNG & SCHARFSCHALTEN",
+                "Schritt 4 · Prüfung und Scharfschalten",
                 color = BeerBotColors.EmeraldRun,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Spacer(Modifier.height(6.dp))
             if (cal.issues.isNotEmpty()) {
@@ -332,7 +323,6 @@ private fun ActionChip(label: String, onClick: () -> Unit) {
             label,
             color = BeerBotColors.TextPrimary,
             fontSize = 11.sp,
-            fontFamily = FontFamily.Monospace,
         )
     }
 }
@@ -358,7 +348,6 @@ private fun WizardButton(
             color = accent,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
         )
         Text(
             subtitle,

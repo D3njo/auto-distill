@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
@@ -48,7 +49,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -70,9 +70,10 @@ fun BeerBotBrick(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
+            .shadow(2.dp, RoundedCornerShape(16.dp), clip = false)
+            .clip(RoundedCornerShape(16.dp))
             .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(18.dp))
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
             .padding(padding),
         content = content,
     )
@@ -87,7 +88,7 @@ fun StatusHeaderBar(
 ) {
     val dotColor = when (linkMode) {
         LinkMode.BLE, LinkMode.WIFI -> BeerBotColors.EmeraldRun
-        LinkMode.DEMO -> BeerBotColors.CopperAmber
+        LinkMode.DEMO -> BeerBotColors.BrandOrange
         LinkMode.CONNECTING -> BeerBotColors.WarnGold
         LinkMode.DISCONNECTED -> BeerBotColors.CoralFault
     }
@@ -104,16 +105,15 @@ fun StatusHeaderBar(
                 modifier = Modifier
                     .size(32.dp)
                     .clip(RoundedCornerShape(9.dp))
-                    .background(BeerBotColors.CopperSoft)
-                    .border(1.dp, BeerBotColors.CopperAmber.copy(alpha = 0.6f), RoundedCornerShape(9.dp)),
+                    .background(BeerBotColors.BrandOrangeSoft)
+                    .border(1.dp, BeerBotColors.BrandOrange.copy(alpha = 0.45f), RoundedCornerShape(9.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     "AD",
-                    color = BeerBotColors.CopperAmber,
+                    color = BeerBotColors.BrandOrange,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
             Spacer(Modifier.width(10.dp))
@@ -128,7 +128,6 @@ fun StatusHeaderBar(
                     "VEVOR 800 W Cockpit",
                     color = BeerBotColors.TextDim,
                     fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -147,11 +146,10 @@ fun StatusHeaderBar(
                     .padding(horizontal = 9.dp, vertical = 5.dp),
             ) {
                 Text(
-                    if (relayClosed) "RELAIS EIN" else "SICHER AUS",
+                    if (relayClosed) "Relais ein" else "Sicher aus",
                     color = if (relayClosed) BeerBotColors.EmeraldRun else BeerBotColors.TextSecondary,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
 
@@ -176,7 +174,6 @@ fun StatusHeaderBar(
                     linkLabel.take(18),
                     color = BeerBotColors.TextPrimary,
                     fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -187,18 +184,18 @@ fun StatusHeaderBar(
 fun HeroAbvBrick(telemetry: Telemetry) {
     val stateAccent = when (telemetry.state) {
         "LAUF" -> BeerBotColors.EmeraldRun
-        "HEIZEN" -> BeerBotColors.CopperAmber
+        "HEIZEN" -> BeerBotColors.BrandOrange
         "STOERUNG" -> BeerBotColors.CoralFault
         "AUS" -> BeerBotColors.CoolCyan
         else -> BeerBotColors.TextSecondary
     }
     val stateLabel = when (telemetry.state) {
-        "LAUF" -> "DESTILLATION AKTIV"
-        "HEIZEN" -> "AUFHEIZEN 800 W"
-        "AUS" -> "BEENDET ≤ 15,0 %"
-        "STOERUNG" -> "VERRIEGELT / STÖRUNG"
-        "TEST" -> "RELAIS-SELBSTTEST"
-        else -> "BEREIT"
+        "LAUF" -> "Destillation aktiv"
+        "HEIZEN" -> "Aufheizen 800 W"
+        "AUS" -> "Beendet ≤ 15,0 %"
+        "STOERUNG" -> "Verriegelt"
+        "TEST" -> "Relais-Selbsttest"
+        else -> "Bereit"
     }
 
     BeerBotBrick(
@@ -222,7 +219,6 @@ fun HeroAbvBrick(telemetry: Telemetry) {
                     color = stateAccent,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
 
@@ -230,7 +226,6 @@ fun HeroAbvBrick(telemetry: Telemetry) {
                 "Laufzeit ${formatDuration(telemetry.runtime)}",
                 color = BeerBotColors.TextSecondary,
                 fontSize = 12.sp,
-                fontFamily = FontFamily.Monospace,
             )
         }
 
@@ -252,7 +247,7 @@ fun HeroAbvBrick(telemetry: Telemetry) {
 
                 // Hintergrundbogen (150° bis +240°)
                 drawArc(
-                    color = BeerBotColors.BrickElevated,
+                    color = Color(0xFFD5DBE3),
                     startAngle = 150f,
                     sweepAngle = 240f,
                     useCenter = false,
@@ -274,7 +269,7 @@ fun HeroAbvBrick(telemetry: Telemetry) {
 
                 if (abv != null) {
                     val ratio = (abv.coerceIn(0f, 75f) / 75f)
-                    val activeColor = if (abv <= 15.2f) BeerBotColors.CoralFault else BeerBotColors.CopperAmber
+                    val activeColor = if (abv <= 15.2f) BeerBotColors.CoralFault else BeerBotColors.ActionBlue
                     drawArc(
                         color = activeColor,
                         startAngle = 150f,
@@ -289,14 +284,13 @@ fun HeroAbvBrick(telemetry: Telemetry) {
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    "AUSLAUF-ALKOHOL",
+                    "Auslauf-Alkohol",
                     color = BeerBotColors.TextDim,
                     fontSize = 10.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Text(
                     text = telemetry.abv?.let { "%.1f".format(it) } ?: "—.—",
-                    color = BeerBotColors.CopperAmber,
+                    color = BeerBotColors.TextPrimary,
                     fontSize = 52.sp,
                     fontWeight = FontWeight.ExtraBold,
                 )
@@ -304,7 +298,6 @@ fun HeroAbvBrick(telemetry: Telemetry) {
                     text = "% vol  ·  Stopp bei 15,0 %",
                     color = BeerBotColors.TextSecondary,
                     fontSize = 12.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
@@ -312,7 +305,6 @@ fun HeroAbvBrick(telemetry: Telemetry) {
                         ?: "Warte auf gefüllten Überlaufbecher",
                     color = BeerBotColors.TextDim,
                     fontSize = 11.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -329,7 +321,6 @@ fun HeroAbvBrick(telemetry: Telemetry) {
                     telemetry.message,
                     color = BeerBotColors.TextPrimary,
                     fontSize = 12.sp,
-                    fontFamily = FontFamily.Monospace,
                 )
             }
         }
@@ -441,16 +432,15 @@ fun HoldToStartControlBar(
                 Column {
                     Text(
                         when {
-                            state == "TEST" -> "TESTLAUF AKTIV"
-                            isRunning -> "LÄUFT AKTIV"
-                            isLatched -> "ERST QUITTIEREN"
-                            holding -> "HALTEN … ${(progress.value * 100).toInt()} %"
-                            else -> "START (1 s HALTEN)"
+                            state == "TEST" -> "Testlauf aktiv"
+                            isRunning -> "Läuft"
+                            isLatched -> "Erst quittieren"
+                            holding -> "Halten … ${(progress.value * 100).toInt()} %"
+                            else -> "Start (1 s halten)"
                         },
                         color = if (isRunning) BeerBotColors.EmeraldRun else BeerBotColors.TextPrimary,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Bold,
-                        fontFamily = FontFamily.Monospace,
                     )
                     Text(
                         if (isRunning) "Überwachung aktiv" else "Schutz gegen Fehltipp",
@@ -481,11 +471,10 @@ fun HoldToStartControlBar(
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    if (isLatched) "QUITTIEREN" else "NOT-AUS / STOP",
-                    color = if (isLatched) BeerBotColors.CopperAmber else BeerBotColors.CoralFault,
+                    if (isLatched) "Quittieren" else "Not-Aus",
+                    color = if (isLatched) BeerBotColors.ActionBlue else BeerBotColors.CoralFault,
                     fontSize = 13.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    fontFamily = FontFamily.Monospace,
                 )
                 Text(
                     if (isLatched) "Verriegelung lösen" else "Relais sofort öffnen",
@@ -511,7 +500,7 @@ fun DualHistoryChart(
                 .fillMaxWidth()
                 .height(height)
                 .clip(RoundedCornerShape(12.dp))
-                .background(BeerBotColors.BgCanvas)
+                .background(BeerBotColors.BrickSurface)
                 .border(1.dp, BeerBotColors.BrickBorderSubtle, RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center,
         ) {
@@ -542,27 +531,23 @@ fun DualHistoryChart(
                 "t = ${formatDuration(focusSample.runtimeSec)}",
                 color = BeerBotColors.TextSecondary,
                 fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace,
             )
             Text(
                 focusSample.abv?.let { "%.1f %% vol".format(it) } ?: "— % vol",
-                color = BeerBotColors.CopperAmber,
+                color = BeerBotColors.BrandOrange,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Text(
                 "${focusSample.watts} W",
-                color = BeerBotColors.EmeraldRun,
+                color = BeerBotColors.ActionBlue,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace,
             )
             Text(
                 focusSample.temp?.let { "%.1f °C".format(it) } ?: "— °C",
-                color = BeerBotColors.CoolCyan,
+                color = BeerBotColors.TextSecondary,
                 fontSize = 11.sp,
-                fontFamily = FontFamily.Monospace,
             )
         }
 
@@ -589,7 +574,7 @@ fun DualHistoryChart(
                 .fillMaxWidth()
                 .height(height)
                 .clip(RoundedCornerShape(12.dp))
-                .background(BeerBotColors.BgCanvas)
+                .background(BeerBotColors.BrickSurface)
                 .border(1.dp, BeerBotColors.BrickBorderSubtle, RoundedCornerShape(12.dp))
                 .then(gestureMod)
                 .padding(horizontal = 10.dp, vertical = 12.dp),
@@ -642,12 +627,12 @@ fun DualHistoryChart(
             drawPath(
                 wattArea,
                 brush = Brush.verticalGradient(
-                    listOf(BeerBotColors.EmeraldRun.copy(alpha = 0.22f), Color.Transparent)
+                    listOf(BeerBotColors.ActionBlue.copy(alpha = 0.18f), Color.Transparent)
                 ),
             )
-            drawPath(wattStroke, color = BeerBotColors.EmeraldRun.copy(alpha = 0.85f), style = Stroke(width = 2.dp.toPx()))
+            drawPath(wattStroke, color = BeerBotColors.ActionBlue, style = Stroke(width = 2.dp.toPx()))
 
-            // % vol Hauptkurve (Kupfer-Amber)
+            // % vol Hauptkurve (BierBot-Orange)
             val abvPath = Path()
             var started = false
             samples.forEachIndexed { idx, pt ->
@@ -664,7 +649,7 @@ fun DualHistoryChart(
             if (started) {
                 drawPath(
                     abvPath,
-                    color = BeerBotColors.CopperAmber,
+                    color = BeerBotColors.BrandOrange,
                     style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
                 )
             }
@@ -681,7 +666,7 @@ fun DualHistoryChart(
                 )
                 focusSample.abv?.let { v ->
                     val sy = h - (v.coerceIn(0f, maxAbv) / maxAbv) * h
-                    drawCircle(color = BeerBotColors.CopperAmber, radius = 5.dp.toPx(), center = Offset(sx, sy))
+                    drawCircle(color = BeerBotColors.BrandOrange, radius = 5.dp.toPx(), center = Offset(sx, sy))
                 }
             }
         }
@@ -693,9 +678,9 @@ fun DualHistoryChart(
                 .padding(top = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Text("━ Alkohol (% vol, Skala 0–75 %)", color = BeerBotColors.CopperAmber, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-            Text("━ Leistung (0–800 W)", color = BeerBotColors.EmeraldRun, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-            Text("┅ 15 % Stopp", color = BeerBotColors.CoralFault, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+            Text("━ Alkohol (% vol)", color = BeerBotColors.BrandOrange, fontSize = 10.sp)
+            Text("━ Leistung (W)", color = BeerBotColors.ActionBlue, fontSize = 10.sp)
+            Text("┅ 15 % Stopp", color = BeerBotColors.CoralFault, fontSize = 10.sp)
         }
     }
 }

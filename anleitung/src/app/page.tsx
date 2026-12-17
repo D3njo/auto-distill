@@ -23,7 +23,7 @@ export default function GuidePage() {
             style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--rule)" }}
           >
             <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--moss)" }} />
-            <span>Ausgelegt für VEVOR 4L / 800 W Tischdestille · ESP32-S3 N8 · Release v1.2.0</span>
+            <span>Ausgelegt für VEVOR 4L / 800 W Tischdestille · ESP32-S3 N8 · Release v1.3.0</span>
           </div>
 
           <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
@@ -46,7 +46,7 @@ export default function GuidePage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
               { k: "Messort", v: "Außen am Auslauf", s: "Kein Eingriff in den Kessel" },
-              { k: "Regelkurve", v: "800 → 480 → 360 → 240 W", s: "2,0-s-Zero-Cross-Pakete" },
+              { k: "Regelkurve", v: "800 → 280 → 400 → 480 W", s: "steigt mit fallendem % vol" },
               { k: "Abschaltung", v: "≤ 15,0 % vol (30 s)", s: "Relais fällt verriegelt ab" },
               { k: "VEVOR-Lüfter", v: "Dauer-230V getrennt", s: "Haube bleibt ungeöffnet" },
             ].map((card) => (
@@ -321,7 +321,9 @@ export default function GuidePage() {
               <p className="mt-2 text-xs sm:text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
                 Netzstecker ziehen, Watchdog-Steckbrücke <Code>JP1</Code> abziehen und das DevKit per USB-C
                 an den PC stecken. Das kombinierte Image enthält Bootloader, Partitionstabelle und Firmware
-                ab Adresse <Code>0x0</Code>:
+                ab Adresse <Code>0x0</Code>. Die Quellen regeln ab v1.3.0
+                800 → 280 → 400 → 480 W. Das mitgelieferte Image und der GitHub-Download v1.2.0
+                haben noch die fallende Kurve, bis die Firmware neu gebaut ist.
               </p>
               <pre
                 className="mt-3 max-w-full overflow-x-auto rounded-lg border p-3 font-mono text-xs"
@@ -359,13 +361,14 @@ export default function GuidePage() {
               style={{ backgroundColor: "var(--bg-card)", borderColor: "var(--rule)" }}
             >
               <div className="font-mono text-xs font-bold uppercase" style={{ color: "var(--moss)" }}>
-                Android Cockpit v1.2.0 (BeerBot-Brick UI)
+                Android Cockpit v1.3.0 (BierBot-Brick UI)
               </div>
               <h3 className="mt-1 text-lg font-bold">App installieren &amp; verbinden</h3>
               <p className="mt-2 text-xs sm:text-sm leading-relaxed" style={{ color: "var(--ink-muted)" }}>
-                Die überarbeitete Android-App bietet ein dunkles BeerBot-Cockpit mit radialer{" "}
+                Die Android-App bietet ein helles BierBot-Cockpit mit radialer{" "}
                 <Code>% vol</Code>-Kachel, Live-Verlaufsdiagramm, 1-Sekunden-Hold-to-Start-Ring,
                 4-Schritt-Kalibrier-Assistent und integriertem <strong>Demo-Simulator</strong>.
+                Eine schon installierte v1.2.0-App muss vorher deinstalliert werden: dieses APK ist mit einem neuen Schlüssel signiert.
               </p>
               <ul className="mt-2.5 space-y-1 text-xs sm:text-sm" style={{ color: "var(--ink-muted)" }}>
                 <li>
@@ -380,13 +383,13 @@ export default function GuidePage() {
               </ul>
               <div className="mt-4">
                 <a
-                  href="https://github.com/D3njo/auto-distill/releases/download/v1.2.0/Destille-release.apk"
+                  href="https://github.com/D3njo/auto-distill/releases/download/v1.3.0/Destille-release.apk"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex rounded-lg px-3.5 py-2 font-mono text-xs font-bold text-white"
                   style={{ backgroundColor: "var(--moss)" }}
                 >
-                  ⬇ Destille-release.apk (GitHub Release v1.2.0) ↗
+                  ⬇ Destille-release.apk (GitHub Release v1.3.0) ↗
                 </a>
               </div>
             </div>
@@ -400,7 +403,7 @@ export default function GuidePage() {
         className="border-t py-8 text-center font-mono text-xs"
         style={{ borderColor: "var(--rule)", color: "var(--ink-muted)" }}
       >
-        Auto-Distill v1.2.0 · VEVOR 800 W Auslauf-Dichteregelung · Quellcode &amp; CAD auf{" "}
+        Auto-Distill v1.3.0 · VEVOR 800 W Auslauf-Dichteregelung · Quellcode &amp; CAD auf{" "}
         <a
           href="https://github.com/D3njo/auto-distill"
           target="_blank"

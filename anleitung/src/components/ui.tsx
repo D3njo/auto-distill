@@ -72,7 +72,7 @@ export function StickyHeader() {
                 className="ml-2 hidden sm:inline font-mono text-xs"
                 style={{ color: "var(--ink-muted)" }}
               >
-                VEVOR 800 W · Auslauf-Dichteregelung · v1.2.0
+                VEVOR 800 W · Auslauf-Dichteregelung · v1.3.0
               </span>
             </div>
           </a>

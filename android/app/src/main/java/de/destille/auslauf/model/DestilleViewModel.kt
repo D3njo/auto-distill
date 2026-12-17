@@ -501,11 +501,16 @@ class DestilleViewModel : ViewModel() {
             lastAck = "Demo-Kennlinie aktiv (0–60 % vol, scharf)",
         )
 
-        // Vorab 45 historische Messpunkte einspeisen, damit der BeerBot-Graph sofort lebendig ist
+        // Vorab 45 historische Messpunkte, damit die steigende Kurve sofort sichtbar ist.
         for (i in 0 until 45) {
             val t = i * 4
-            val abvHist = 66.0f - i * 0.08f
-            val wHist = if (i < 8) 800 else 480
+            val abvHist = (66.0f - i * 1.05f).coerceAtLeast(16f)
+            val wHist = when {
+                i < 6 -> 800
+                abvHist > 55f -> 280
+                abvHist >= 25f -> 400
+                else -> 480
+            }
             samples.add(SamplePoint(t, abvHist, wHist, 21.2f + (i % 3) * 0.1f))
         }
 
@@ -670,9 +675,9 @@ class DestilleViewModel : ViewModel() {
                 demoRuntime += 6
                 demoAbv = (demoAbv - 0.55f).coerceAtLeast(14.6f)
                 val targetWatts = when {
-                    demoAbv > 50f -> 480
-                    demoAbv >= 30f -> 360
-                    demoAbv > 15f -> 240
+                    demoAbv > 55f -> 280
+                    demoAbv >= 25f -> 400
+                    demoAbv > 15f -> 480
                     else -> 0
                 }
                 val dens = 0.9982f - demoAbv * 0.00142f
