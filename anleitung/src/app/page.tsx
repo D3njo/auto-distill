@@ -9,6 +9,7 @@ import {
 import { PinExplorer } from "@/components/pin-explorer";
 import { BomTable } from "@/components/bom-table";
 import { StlViewer } from "@/components/stl-viewer";
+import { AssemblyGuide3D } from "@/components/assembly-guide-3d";
 import { CommissioningChecklist } from "@/components/checklist";
 
 export default function GuidePage() {
@@ -302,10 +303,26 @@ export default function GuidePage() {
           <StlViewer />
         </Section>
 
-        {/* 07 · Firmware flashen, BeerBot-App & Checkliste */}
+        {/* 07 · Interaktive 3D-Schritt-für-Schritt-Endmontage & VEVOR-Endvorschau */}
+        <Section
+          id="endmontage-3d"
+          kicker="07"
+          title="Interaktive 3D-Endmontage & Komplett-Endvorschau an der VEVOR-Destille"
+          lead="Sobald alle Druckteile fertig sind und die Platinen gelötet sowie geflasht vorliegen, führt dich dieser 3D-Montageassistent in 11 Schritten durch den kompletten Zusammenbau — inklusive Explosionsregler, Röntgenblick ins geschlossene Gehäuse und der fertigen Gesamtvorschau auf der VEVOR 4L Destille."
+        >
+          <Callout tone="ok" title="Voraussetzung vor Schritt 1: Druckteile versäubert, ESP32-S3 geflasht & Litzen konfektioniert">
+            Entferne eventuelle Druckfäden (Stringing) in der Dichtungsnut und den M3-Mutterntaschen. Stelle
+            sicher, dass das <Code>ESP32-S3-DevKitC-1 N8</Code> bereits geflasht und das USB-Kabel abgezogen
+            ist, bevor du in Schritt 3 die Watchdog-Steckbrücke <Code>JP1</Code> schließt.
+          </Callout>
+
+          <AssemblyGuide3D />
+        </Section>
+
+        {/* 08 · Firmware flashen, BeerBot-App & Checkliste */}
         <Section
           id="inbetriebnahme"
-          kicker="07"
+          kicker="08"
           title="Firmware flashen, BeerBot-App koppeln & Prüfprotokoll"
           lead="Fertiges Komplett-Image auf Adresse 0x0 aufspielen, Android-App installieren und alle Prüfpunkte der Checkliste abhaken."
         >

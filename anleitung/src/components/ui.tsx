@@ -9,7 +9,8 @@ const NAV_ITEMS = [
   { href: "#stueckliste", num: "04", label: "Stückliste" },
   { href: "#aufbau", num: "05", label: "Löten & 230V" },
   { href: "#gehaeuse-3d", num: "06", label: "Auslauf-3D" },
-  { href: "#inbetriebnahme", num: "07", label: "Flash & App" },
+  { href: "#endmontage-3d", num: "07", label: "3D-Montage" },
+  { href: "#inbetriebnahme", num: "08", label: "Flash & App" },
 ];
 
 export function StickyHeader() {
