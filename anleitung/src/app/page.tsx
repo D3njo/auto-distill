@@ -75,16 +75,27 @@ export default function GuidePage() {
           title="Anschluss an deine VEVOR-Destille & Messprinzip"
           lead="Auf deiner VEVOR 4L Destille sind Heizkessel (unten per Kaltgerätestecker) und Kühlhauben-Lüfter (oben per separatem Stecker) bereits außen getrennt gesteckt — und vorne sitzt der rechteckige gebürstete Edelstahl-Auslaufblock mit senkrechtem Röhrchen. Genau das nutzen wir steckfertig aus."
         >
-          <Callout tone="ok" title="VEVOR Plug-&-Play ohne Aufschneiden der Haube">
-            Die VEVOR-Kühlhaube bezieht ihren Strom über das kurze Verbindungskabel rechts an der
-            Kesselbasis. Führst du aus dem Steuergehäuse{" "}
-            <strong>zwei getrennte 230-V-Ausgänge</strong> heraus —{" "}
-            <Code>Ausgang 1 (Heizkessel über Relais + SSR)</Code> an die untere Kaltgerätebuchse der
-            VEVOR-Basis und <Code>Ausgang 2 (Dauer-230V)</Code> über eine passende Kupplung direkt an den
-            Haubenstecker — läuft der Kopflüfter mit voller Kühlleistung durch, während unten der 800-W-Heizstab
-            sanft in 2-Sekunden-Vollwellenpaketen geregelt wird.{" "}
-            <strong>Wichtig:</strong> Den Aktivkohle-Beutel im silbernen Edelstahl-Auslauf vorab komplett
-            herausnehmen!
+          <Callout tone="ok" title="100 % steckfertig & rückbaubar: Kein einziges VEVOR-Kabel abschneiden!">
+            An der VEVOR-Destille sind Kessel und Kühlhaube ab Werk bereits über zwei getrennte Steckverbindungen
+            getrennt — du musst <strong>weder ein Kabel durchschneiden noch das Gerät öffnen</strong>:
+            <ul className="mt-2 space-y-1.5 text-xs sm:text-sm">
+              <li>
+                • <strong>Rotes/oranges Kabel — Ausgang 1 (Heizkessel 0–800 W, geregelt):</strong> Unten am
+                VEVOR-Kessel sitzt eine normale Kaltgerätebuchse (<Code>IEC C14</Code>). Entweder steckst du das{" "}
+                <strong>originale VEVOR-Netzkabel</strong> einfach in eine Schuko-Kupplung an <Code>Ausgang 1</Code>,
+                oder du führst ein Kabel mit <Code>IEC-C13-Kaltgerätestecker</Code> direkt in die Kesselbuchse.
+              </li>
+              <li>
+                • <strong>Grünes Kabel — Ausgang 2 (Kopflüfter Dauer-230V, ungeregelt):</strong> Oben aus der
+                VEVOR-Kühlhaube kommt ab Werk ein kurzes schwarzes Kabel mit Stecker, das normalerweise seitlich im
+                Kesselunterteil steckt. Diesen Stecker ziehst du dort einfach ab (Buchse am Kessel bleibt leer!) und
+                steckst ihn in die Kupplung von <Code>Ausgang 2</Code> (je nach VEVOR-Charge Kaltgeräte{" "}
+                <Code>C13</Code> oder Schuko-Kupplung mit kleinem 2-Pin-US/NEMA-Reiseadapter, falls deine Haube die
+                zwei flachen Stifte hat).
+              </li>
+            </ul>
+            So läuft der Kopflüfter ruhig mit 100 % Kühlleistung durch, während unten der Heizkessel sanft geregelt
+            wird — und für normales Wasserdestillieren ist alles in 5 Sekunden wieder im Originalzustand zusammengesteckt.
           </Callout>
 
           <Frame

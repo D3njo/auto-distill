@@ -153,11 +153,11 @@ export const BOM_ITEMS: BomItem[] = [
     id: "iec-outlets",
     category: "230V Leistung & Schutz",
     qty: "1 Satz",
-    name: "VEVOR Plug-&-Play Netzsatz (PG11 + 2× PG9 oder Kaltgeräte-/Schukokupplung)",
-    spec: "1× Zuleitung H05VV-F 3G1,5 + 1× Ausgang Heizkessel (C13 für VEVOR-Basis) + 1× Ausgang Kopflüfter (Dauer-230V)",
-    supplierHint: "Reichelt: KALTGERÄTEKUPPLUNG C13 + WAGO 221-415 + Aderendhülsen",
+    name: "VEVOR Plug-&-Play Netzsatz (2× Schuko-/Kaltgerätekupplung, kein Schneiden!)",
+    spec: "1× Zuleitung H05VV-F 3G1,5 + Ausgang 1 (Schuko-Kupplung fürs originale VEVOR-Kesselkabel oder direkt IEC C13) + Ausgang 2 (Kupplung + ggf. passiver 2-Pin-NEMA/C13-Steckadapter für den originalen VEVOR-Haubenstecker)",
+    supplierHint: "Reichelt: 2× SCHUKO-KUPPLUNG GUMMI (oder C13) + passender Steckadapter zum Haubenkabel",
     priceEst: "11,50 €",
-    criticalNote: "Damit muss der VEVOR-Deckel NICHT aufgeschnitten werden!",
+    criticalNote: "Kein einziges VEVOR-Kabel abschneiden — beide Originalstecker werden nur umgesteckt (100 % rückbaubar)!",
   },
 
   // Logik, MCU & Watchdog

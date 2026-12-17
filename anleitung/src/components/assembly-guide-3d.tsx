@@ -1320,7 +1320,7 @@ export function AssemblyGuide3D() {
           sideHandle.rotation.z = -Math.PI / 2;
           sideHandle.position.set(boilerX + 94, tableTopY + 155, boilerZ);
 
-          // C14-Kaltgerätebuchse + Reset-Taste unten links/hinten am Kesselsockel
+          // C14-Kaltgerätebuchse unten + frei bleibende Original-Haubenbuchse seitlich am Kessel
           const c14Inlet = new THREE.Mesh(
             trackGeo(new THREE.BoxGeometry(28, 20, 16)),
             matDarkPlastic.clone()
@@ -1328,7 +1328,20 @@ export function AssemblyGuide3D() {
           trackMat(c14Inlet.material as THREE.Material);
           c14Inlet.position.set(-72, tableTopY + 22, boilerZ - 64);
 
-          vevorStillGroup.add(baseSkirt, boilerBody, sideHandle, c14Inlet);
+          const unusedHoodSocket = new THREE.Mesh(
+            trackGeo(new THREE.BoxGeometry(16, 22, 16)),
+            matDarkPlastic.clone()
+          );
+          trackMat(unusedHoodSocket.material as THREE.Material);
+          unusedHoodSocket.position.set(-88, tableTopY + 56, boilerZ - 34);
+
+          vevorStillGroup.add(
+            baseSkirt,
+            boilerBody,
+            sideHandle,
+            c14Inlet,
+            unusedHoodSocket
+          );
           fullRigRoot.add(vevorStillGroup);
           registerActor(
             vevorStillGroup,
@@ -1465,14 +1478,14 @@ export function AssemblyGuide3D() {
           trackGeo(gxCable.geometry);
           trackMat(gxCable.material as THREE.Material);
 
-          // 2) Ausgang 1: Geregelter Heizkessel C13 (PG9 Mitte links -> hinter der Box zum VEVOR-Sockel)
+          // 2) Ausgang 1 (orange): Geregelter Heizkessel -> endet auf abziehbarem C13-Kaltgerätestecker am VEVOR-Sockel
           const heaterCable = makeTube(
             [
               [-368, tableTopY + 42, -31],
               [-392, tableTopY + 26, -65],
               [-360, tableTopY + 12, -165],
               [-195, tableTopY + 12, -210],
-              [-76, tableTopY + 22, -198],
+              [-86, tableTopY + 22, -206],
             ],
             3.2,
             0xea580c
@@ -1480,20 +1493,62 @@ export function AssemblyGuide3D() {
           trackGeo(heaterCable.geometry);
           trackMat(heaterCable.material as THREE.Material);
 
-          // 3) Ausgang 2: Dauer-230V Kopflüfter (PG9 hinten links -> hoch zur VEVOR-Kühlhaube)
+          const c13Plug = new THREE.Mesh(
+            trackGeo(new THREE.BoxGeometry(22, 16, 22)),
+            matDarkPlastic.clone()
+          );
+          trackMat(c13Plug.material as THREE.Material);
+          c13Plug.position.set(-76, tableTopY + 22, -202);
+
+          // 3) Ausgang 2 (grün): Dauer-230V -> endet auf Steckkupplung am Tisch,
+          //    in die das originale kurze schwarze VEVOR-Haubenkabel eingesteckt wird (kein Abschneiden!)
           const fanCable = makeTube(
             [
               [-368, tableTopY + 42, -69],
-              [-396, tableTopY + 32, -108],
-              [-340, tableTopY + 24, -195],
-              [-160, -65, -228],
-              [-58, 78, -208],
+              [-396, tableTopY + 28, -108],
+              [-330, tableTopY + 12, -182],
+              [-176, tableTopY + 12, -188],
             ],
             2.9,
             0x16a34a
           );
           trackGeo(fanCable.geometry);
           trackMat(fanCable.material as THREE.Material);
+
+          // Sichtbare Steckkupplung (grüne Kupplungsbuchse + schwarzer Original-Haubenstecker)
+          const fanSocketCoupler = new THREE.Mesh(
+            trackGeo(new THREE.CylinderGeometry(8.5, 8.5, 26, 20)),
+            trackMat(
+              new THREE.MeshStandardMaterial({
+                color: 0x16a34a,
+                roughness: 0.4,
+              })
+            )
+          );
+          fanSocketCoupler.rotation.z = Math.PI / 2;
+          fanSocketCoupler.position.set(-164, tableTopY + 12, -188);
+
+          const vevorHoodPlug = new THREE.Mesh(
+            trackGeo(new THREE.CylinderGeometry(7.8, 7.8, 22, 20)),
+            matDarkPlastic.clone()
+          );
+          trackMat(vevorHoodPlug.material as THREE.Material);
+          vevorHoodPlug.rotation.z = Math.PI / 2;
+          vevorHoodPlug.position.set(-142, tableTopY + 12, -188);
+
+          // Originales schwarzes VEVOR-Haubenkabel (bleibt komplett ungeschnitten an der Haube!)
+          const origHoodCord = makeTube(
+            [
+              [-131, tableTopY + 12, -188],
+              [-104, tableTopY + 38, -196],
+              [-82, -35, -204],
+              [-62, 72, -202],
+            ],
+            2.6,
+            0x111827
+          );
+          trackGeo(origHoodCord.geometry);
+          trackMat(origHoodCord.material as THREE.Material);
 
           // 4) PG11 Netzzuleitung über 30-mA-FI/RCD (vorne links)
           const mainsInCable = makeTube(
@@ -1520,7 +1575,17 @@ export function AssemblyGuide3D() {
           );
           rcdBlock.position.set(-442, tableTopY + 11, 44);
 
-          cablesGroup.add(gxCable, heaterCable, fanCable, mainsInCable, rcdBlock);
+          cablesGroup.add(
+            gxCable,
+            heaterCable,
+            c13Plug,
+            fanCable,
+            fanSocketCoupler,
+            vevorHoodPlug,
+            origHoodCord,
+            mainsInCable,
+            rcdBlock
+          );
           fullRigRoot.add(cablesGroup);
           registerActor(cablesGroup, "complete", 11, [-28, 0, 0], [-20, 0, 0]);
 
@@ -1823,7 +1888,7 @@ export function AssemblyGuide3D() {
       {/* Hauptbereich: 3D-Bühne links + Schritt-Anleitung rechts */}
       <div className="grid lg:grid-cols-[1.55fr_1fr]">
         <div className="flex flex-col border-b lg:border-b-0 lg:border-r" style={{ borderColor: "var(--rule)" }}>
-          <div className="relative h-[360px] sm:h-[490px] w-full bg-[#0f172a]">
+          <div className="relative h-[410px] sm:h-[500px] w-full bg-[#0f172a]">
             <div ref={mountRef} className="h-full w-full" />
 
             {/* Status-Badge oben links im 3D-Fenster */}
@@ -1834,11 +1899,6 @@ export function AssemblyGuide3D() {
               {stepNum === 6 && (
                 <span className="rounded-md bg-red-950/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-red-200 border border-red-700/70">
                   Rot markiert: Kohlebeutel herausziehen
-                </span>
-              )}
-              {stepNum === 11 && (
-                <span className="rounded-md bg-amber-950/90 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-200 border border-amber-700/70">
-                  Komplett montiert an VEVOR 4L Destille
                 </span>
               )}
             </div>
@@ -1856,7 +1916,7 @@ export function AssemblyGuide3D() {
 
             {/* Untere Overlay-Steuerung im 3D-Fenster */}
             <div className="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="rounded bg-slate-900/85 px-2.5 py-1 font-mono text-[11px] text-slate-300">
+              <span className="hidden sm:inline-block rounded bg-slate-900/85 px-2.5 py-1 font-mono text-[11px] text-slate-300">
                 Ziehen: 3D drehen · Mausrad/Pinch: Zoom · Rechtsklick: Verschieben
               </span>
               <div className="flex flex-wrap gap-1.5">

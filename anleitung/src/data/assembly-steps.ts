@@ -297,17 +297,17 @@ export const ASSEMBLY_STEPS: AssemblyStepMeta[] = [
     shortTitle: "11 · Komplett an der VEVOR",
     title: "Endvorschau: Fertig montiertes Gesamtsystem an der VEVOR 4L Destille",
     summary:
-      "Alles ist zusammengebaut und steckfertig verbunden — ohne Eingriff in den Kessel und ohne Aufschneiden der VEVOR-Haube: Der Auslauf-Sensorkopf klemmt am Edelstahl-Auslauf über dem Sammelglas, das GX12-Kabel geht zur Steuerbox, Ausgang 1 regelt den 800-W-Heizkessel und Ausgang 2 versorgt den Kopflüfter dauerhaft mit 230 V~.",
+      "Alles ist 100 % rückbaubar zusammengesteckt — kein einziges VEVOR-Kabel wird abgeschnitten: Ausgang 1 (orange) geht per Kaltgerätestecker/Schuko-Kupplung unten an den Kessel; für Ausgang 2 (grün) wird einfach der originale VEVOR-Haubenstecker aus dem Kesselunterteil gezogen und per Kupplung/Steckadapter auf Dauer-230V gesteckt.",
     partsUsed: [
-      "VEVOR 4L / 800 W Tischdestille (Kessel + Kühlhaube unverändert)",
+      "VEVOR 4L / 800 W Tischdestille (alle Originalkabel bleiben ungeschnitten!)",
       "Fertig montierter Auslauf-Sensorkopf + Sammelglas darunter",
-      "Fertig verschlossene Zweikammer-Steuerbox + 4 Steckleitungen",
+      "Zweikammer-Steuerbox + Kupplungsleitungen (C13/Schuko + Hauben-Gegenkupplung)",
     ],
     fastenersAndTools: [
-      "30-mA-FI/RCD-Steckdose, destilliertes Wasser für den Wassertest, BierBot-Cockpit-App",
+      "30-mA-FI/RCD-Steckdose, ggf. passiver 2-Pin-NEMA/C13-Adapter fürs Haubenkabel, BierBot-Cockpit-App",
     ],
     directionHint:
-      "GX12-5P rechts an der Steuerbox verriegeln; Ausgang 1 (geregelt) unten in den VEVOR-Kessel, Ausgang 2 (Dauer-230V) oben an das Haubenkabel stecken.",
+      "GX12-5P rechts an der Steuerbox verriegeln; Ausgang 1 unten in die originale VEVOR-Kesselbuchse stecken; kurzes schwarzes VEVOR-Haubenkabel vom Kessel abziehen und in die Kupplung von Ausgang 2 stecken.",
     checkPoint:
       "Sobald der Netzstecker steckt, läuft der VEVOR-Kopflüfter ruhig durch, das OLED zeigt 'BEREIT' und du kannst mit Kapitel 08 (Prüfprotokoll & Kalibrierung) starten.",
     safetyNote:
